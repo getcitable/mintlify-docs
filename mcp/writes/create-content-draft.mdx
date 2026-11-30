@@ -14,7 +14,7 @@ Say what the draft answers with EXACTLY ONE of: source_task_id (an action ticket
 
 Who it's for and what it should win (both required): the buyer persona the post is for, given EITHER as persona (its name exactly as get_brand_context lists it, same capitals and spacing) OR as persona_id, never both; and target_prompt_ids are the tracked questions it should win, as plan_question_bank returns them (not search_prompt_intelligence row ids). The post is measured by those questions once it's posted. A draft without them is refused, and nothing is saved.
 
-New version of an earlier draft: pass the earlier draft's id as supersedes_id, and it is set to cancelled when this one is saved. Only a draft made by the same person's AI connection that hasn't been posted or approved can be replaced; otherwise nothing is saved. Scheduled drafts can't be replaced here.
+New version of an earlier draft: pass the earlier draft's id as supersedes_id, and it is set to cancelled when this one is saved. Any draft in this brand that is still a draft, hasn't been posted and hasn't been approved by a person can be replaced, including one Citable wrote; otherwise nothing is saved. Scheduled drafts can't be replaced here. The old draft is cancelled, not deleted.
 
 Quality signal (returned in structuredContent): geoScore (0-100 — the unified GEO/AEO citability score), artifactsFlagged: string[]. For the explainable breakdown (baseline gates + per-dimension why/fix + prompt-fit), call score_content.
 - If geoScore \< 60 OR artifactsFlagged is non-empty, REVISE the body and re-call. The flags name the AI-slop pattern detected (e.g., "hollow heading opener", "fictional persona intro"). Aim for clean drafts — the queued state is for review, not damage control.
