@@ -21,6 +21,8 @@ Server rules:
 
 Give each question its source and one line of evidence when you have them: the Question bank shows both, and a question with neither reads as unexplained.
 
+To suggest questions for the team to review instead of tracking them now, pass \{ propose: true \}: they land as drafts in the brand's Know your buyers table, where the team sends them to the agent. Use this when the user wants their team to decide.
+
 ALWAYS run \{ dryRun: true \} first and show the user the result — then import for real only after their explicit confirmation. Imported questions enter the next scheduled scan automatically.
 
 ## Inputs
@@ -29,3 +31,4 @@ ALWAYS run \{ dryRun: true \} first and show the user the result — then import
 |---|---|---|---|---|
 | `prompts` | `object[]` | yes | — | The questions to import. |
 | `dryRun` | `boolean` | no | — | true = validate and report what WOULD happen without writing. Always dry-run first. |
+| `propose` | `boolean` | no | — | true = don't track anything: put each question in the team's review table (Know your buyers) as a draft. Each needs one personaId or personaName. |
