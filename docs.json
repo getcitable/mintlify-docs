@@ -72,6 +72,8 @@
               "mcp/reads/get-top-products",
               "mcp/reads/get-brand-visibility",
               "mcp/reads/get-content-performance",
+              "mcp/reads/get-ai-growth",
+              "mcp/reads/get-weekly-loop-run",
               "mcp/reads/get-ai-signups",
               "mcp/reads/get-search-console",
               "mcp/reads/get-copilot-citations",
@@ -107,6 +109,7 @@
           {
             "group": "Write tools",
             "pages": [
+              "mcp/writes/start-weekly-loop",
               "mcp/writes/plan-campaign",
               "mcp/writes/revise-campaign-plan",
               "mcp/writes/update-reply",

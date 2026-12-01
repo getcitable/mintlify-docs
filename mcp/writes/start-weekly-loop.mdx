@@ -1,0 +1,21 @@
+---
+title: "start_weekly_loop"
+sidebarTitle: "start_weekly_loop"
+description: "Starts this week's Citable loop on Citable's side and returns at once with a run_id; the run keeps going after this call (usually 2 to 5 minutes, at most…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Starts this week's Citable loop on Citable's side and returns at once with a run_id; the run keeps going after this call (usually 2 to 5 minutes, at most 15). It finds this week's open gaps, checks what shipped before, and drafts up to 3 fixes with their target questions. A person approves each draft in Citable; nothing is published, scheduled or spent.
+
+Call it when the user asks to start, run or kick off the weekly loop and doesn't want to wait in this chat. Then call get_weekly_loop_run with the run_id about every 20 seconds until status is completed or failed, and tell the user what was drafted and the approve link. If a run is already going, you get that run's id instead of a new one.
+
+To run the loop inside this chat instead, use the "Run my weekly Citable loop" prompt.
+
+Response shape: \{ run_id, status: "working" | "completed" | "failed", started_at, poll_after_seconds, already_running \}.
+
+## Inputs
+
+_No inputs — call with an empty argument object._

@@ -1,0 +1,30 @@
+---
+title: "get_ai_growth"
+sidebarTitle: "get_ai_growth"
+description: "Answers \"what is AI bringing me?\" from the brand's own connected data (Shopify, Google Analytics, Cloudflare)."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Answers "what is AI bringing me?" from the brand's own connected data (Shopify, Google Analytics, Cloudflare). Call this first when the user asks how AI assistants (ChatGPT, Perplexity, Gemini, Claude, Copilot) are helping their business, asks for their AI growth, or has just connected Citable.
+
+It leads with one finding, in this order:
+1. The latest AI-referred order and the path that buyer took (Shopify).
+2. If there are no AI orders: AI-referred visits (Google Analytics), else AI assistants reading the site (Cloudflare).
+3. If there is nothing yet: an AI readiness check of the brand's website, run now if the saved one is older than an hour (takes up to about 30 seconds).
+
+Then the AI growth funnel for the window: indexing, showing, answer visits, conversion, revenue. A stage that isn't measured says why; never report it as zero. Every answer ends with one next step (connect more data, or start the weekly loop): pass it on to the user as written.
+
+Rules for your reply: lead with firstValue, keep the numbers as given with their source, say "counts, not causes", and never claim a fix or a page caused an order. Don't show order ids.
+
+Response shape: \{ days, connected: \{ shopify, ga4, cloudflare \}, readErrors[], firstValue: \{ kind: "ai_order" | "ai_traffic" | "ai_reading" | "readiness" | "nothing", ... \}, funnel: \{ indexing, showing, answerVisits, conversion, revenue \} (each \{ value | null, unit, source, note \}), nextStep: \{ kind: "connect" | "weekly_loop", text, url \} \}.
+
+Example: calling with \{\} uses the last 28 days.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `days` | `integer` | no | — | How many days back to measure. Defaults to 28. |
