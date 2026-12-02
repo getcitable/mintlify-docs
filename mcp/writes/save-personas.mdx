@@ -1,0 +1,26 @@
+---
+title: "save_personas"
+sidebarTitle: "save_personas"
+description: "Adds, edits and archives the brand's personas: the buyer types its tracked questions are asked as."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Adds, edits and archives the brand's personas: the buyer types its tracked questions are asked as. Every tracked question belongs to a persona, so add the right personas before import_prompts. Read the current ones (with their ids) from get_brand_context.
+
+- add: new personas. Each needs a name (a first name and a short label, e.g. "Marcus, value-minded road cyclist") and a role; give ageRange, quote, goals, painPoints and behavior when you have them. Describe a prospective buyer of the category; never name the brand or a competitor (those names are removed).
+- update: change a persona's fields by personaId. Names can't change: archive and add instead.
+- archive: personaIds to retire. A persona's questions are NOT archived with it: they keep running and keep their plan slots until you archive them with archive_prompts. The answer lists how many each archived persona still has.
+
+The plan's persona limit holds. To swap personas on a full plan, archive and add in the same call. ALWAYS call it with \{ dryRun: true \} first, show the person what would change, and run it for real only after their explicit yes. Changes count from the next scheduled check.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `add` | `object[]` | no | — |  |
+| `update` | `object[]` | no | — |  |
+| `archive` | `integer[]` | no | — | Persona ids to archive. |
+| `dryRun` | `boolean` | no | — | true = report what would change and write nothing. Always dry-run first. |

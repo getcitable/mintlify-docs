@@ -1,0 +1,21 @@
+---
+title: "start_scan"
+sidebarTitle: "start_scan"
+description: "Starts a scan now: Citable asks the brand's AI assistants every tracked question and saves their answers, instead of waiting for the next scheduled scan."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Starts a scan now: Citable asks the brand's AI assistants every tracked question and saves their answers, instead of waiting for the next scheduled scan. Use it after the person adds or changes questions, personas or competitors and wants results today.
+
+It uses one of the plan's on-demand runs (the dry run says how many are left and when they reset) and counts toward the plan's monthly answer budget. A scan takes from a few minutes to about an hour; check progress with get_brand_visibility (scanProgress), then read results with next_actions or get_opportunity_map.
+
+ALWAYS call it with \{ dryRun: true \} first and tell the person what it will run (questions, AI assistants, runs left); start it only after their explicit yes.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `dryRun` | `boolean` | no | — | true = say what the scan would run and how many runs are left, and start nothing. Always dry-run first. |
