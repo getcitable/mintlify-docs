@@ -28,6 +28,8 @@ Response shape: \{ brand: \{ id, name, slug, planTier, planName, websiteUrl, des
 
 `firstCheck` is set only while the brand has no AI answers yet (its setup or first check is still running, or is waiting on the person). Pass it on in plain words. Personas, questions and competitors may still be empty while setup runs: say they are being written, never that the brand has none.
 
+`trackingPlan` is how many answers the brand's tracking uses a month (questions × AI assistants × scans a month; Claude answers count as 3) against the plan's monthly answers, and the day scans stop if it runs out (`runsOutOn`) with a combination that fits (`suggestion`, usually weekly). Tell the person before adding questions or assistants that push it over. They change how often it scans in Citable under Analytics Setup › Run Analysis.
+
 Takes no arguments — brand and user are resolved from the auth context.
 
 ## Inputs
