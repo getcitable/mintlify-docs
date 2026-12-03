@@ -40,7 +40,7 @@ Inputs:
 - target_prompt_ids (required, at least one): integer[] of tracked-question ids on this brand, as plan_question_bank returns them (not search_prompt_intelligence row ids, which are a different id for the same question), that this content targets. The post is measured by these. A spoke passes its hub's questions (or its own).
 - override_reason (optional, ≥ 8 chars): bypass block-severity violations with audit.
 
-Response: \{ actionId, contentId, deepLinkUrl, geoScore, artifactsFlagged, validation: \{ status, violations, overrideIds \} \}. (geoScore is the unified GEO/AEO citability score; call score_content for the explainable breakdown + per-dimension fixes.)
+Response: \{ actionId, contentId, deepLinkUrl, geoScore, artifactsFlagged, validation: \{ status, violations, overrideIds \} \}. (geoScore is how likely AI answers are to cite it, 0-100; call score_content for the explainable breakdown + per-dimension fixes.)
 
 ## Inputs
 

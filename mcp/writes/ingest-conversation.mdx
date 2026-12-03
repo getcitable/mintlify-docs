@@ -12,7 +12,7 @@ Pushes a conversation summary + extracted facts into the user's Citable brand kn
 
 Input:
 - summary (required, 50–2000 chars) — a clear paragraph describing what the conversation revealed. Write it so another person could read it without the original chat.
-- extracted_facts (optional array, 0–20 items, each 5–200 chars) — concrete claims extracted from the conversation ("ICP: Series B SaaS CMOs", "Unique differentiator: in-house GEO agent", etc.).
+- extracted_facts (optional array, 0–20 items, each 5–200 chars) — concrete claims extracted from the conversation ("ICP: Series B SaaS CMOs", "Unique differentiator: an in-house AI growth agent", etc.).
 - source_url (optional) — e.g., a Claude share URL or blog post URL. Must be a full absolute URL if provided.
 - spawn_draft (optional) — if the user has agreed on what to post next, also create a queued content draft tied to this conversation in the same call. One call, one review surface. The draft is anchored to the newly-ingested conversation via from_conversation_id and lands at status='queued' — never published. Pass \{ platform, body_draft, persona_id, target_prompt_ids, title? \}: persona_id is the buyer persona the post is for (from get_brand_context) and target_prompt_ids the tracked questions it should win (from plan_question_bank), both required. If either is wrong, the whole call is refused and nothing is saved.
 

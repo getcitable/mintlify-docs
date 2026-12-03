@@ -16,7 +16,7 @@ Who it's for and what it should win (both required): the buyer persona the post 
 
 New version of an earlier draft: pass the earlier draft's id as supersedes_id, and it is set to cancelled when this one is saved. Any draft in this brand that is still a draft, hasn't been posted and hasn't been approved by a person can be replaced, including one Citable wrote; otherwise nothing is saved. Scheduled drafts can't be replaced here. The old draft is cancelled, not deleted.
 
-Quality signal (returned in structuredContent): geoScore (0-100 — the unified GEO/AEO citability score), artifactsFlagged: string[]. For the explainable breakdown (baseline gates + per-dimension why/fix + prompt-fit), call score_content.
+Quality signal (returned in structuredContent): geoScore (0-100: how likely AI answers are to cite it), artifactsFlagged: string[]. For the explainable breakdown (baseline gates + per-dimension why/fix + prompt-fit), call score_content.
 - If geoScore \< 60 OR artifactsFlagged is non-empty, REVISE the body and re-call. The flags name the AI-slop pattern detected (e.g., "hollow heading opener", "fictional persona intro"). Aim for clean drafts — the queued state is for review, not damage control.
 
 Use this when:

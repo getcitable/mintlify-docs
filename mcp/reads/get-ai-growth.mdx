@@ -19,7 +19,7 @@ Then the AI growth funnel for the window: indexing, showing, answer visits, conv
 
 Rules for your reply: lead with firstValue, keep the numbers as given with their source, say "counts, not causes", and never claim a fix or a page caused an order. Don't show order ids.
 
-Response shape: \{ days, connected: \{ shopify, ga4, cloudflare \}, readErrors[], firstValue: \{ kind: "ai_order" | "ai_traffic" | "ai_reading" | "readiness" | "nothing", ... \}, funnel: \{ indexing, showing, answerVisits, conversion, revenue \} (each \{ value | null, unit, source, note \}), nextStep: \{ kind: "connect" | "weekly_loop", text, url \} \}.
+Response shape: \{ days, connected: \{ shopify, ga4, cloudflare \}, readErrors[], firstValue: \{ kind: "ai_order" | "ai_traffic" | "ai_reading" | "readiness" | "nothing", ... \}, funnel: \{ indexing, showing, answerVisits, conversion, revenue \} (each \{ value | null, unit, source, note \}), nextStep: \{ kind: "confirm_offer" | "connect" | "weekly_loop", text, url \} \}. "confirm_offer" means nobody has confirmed what the brand offers yet: ask the person, then save it with ingest_conversation.
 
 Example: calling with \{\} uses the last 28 days.
 

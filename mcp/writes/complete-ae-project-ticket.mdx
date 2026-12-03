@@ -20,7 +20,7 @@ Requires an API key with the "write" scope.
 
 Response shape: \{ ticket: \{ id, status, executor, projectId \}, progress, spokeLedgerId \}. spokeLedgerId is null whenever no spoke was recorded (agent ticket, no ledger hub, or not a fresh transition into done).
 
-Skip when: the ticket is a legacy standalone GEO ticket (use approve_ticket / dismiss_ticket), or the user wants to approve/launch the PROJECT itself — that gate lives in the Citable web UI.
+Skip when: the ticket is a legacy standalone ticket (use approve_ticket / dismiss_ticket), or the user wants to approve/launch the PROJECT itself — that gate lives in the Citable web UI.
 
 ## Inputs
 

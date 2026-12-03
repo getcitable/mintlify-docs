@@ -20,7 +20,7 @@ Use this when the user asks:
 - "What should we work on?" / "Anything waiting on me?"
 - Any project-level planning, prioritisation, or status question.
 
-Skip when: the user names a specific project (call get_ae_project instead), or wants the LEGACY flat ticket feed — get_geo_priorities returns standalone GEO tickets that are not part of the project layer, and the two lists do not overlap in meaning.
+Skip when: the user names a specific project (call get_ae_project instead), or wants the LEGACY flat ticket feed — get_geo_priorities returns standalone tickets that are not part of the project layer, and the two lists do not overlap in meaning.
 
 Response shape: \{ brandId, ticketsVisibleStatuses, ticketsEditableStatuses, totals, initiatives: [\{ key, name, tagline, why, metric, projects: [\{ id, name, status, health, progress, goalStatement, metrics, targetDate, ticketRollup: \{ total, done, humanOpen, agentAwaiting \} \}] \}] \}.
 
