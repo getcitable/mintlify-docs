@@ -25,7 +25,9 @@ Use this when the user asks:
 
 Skip when the user wants AI visibility (use get_brand_visibility) or tracked questions themselves (use search_prompt_intelligence).
 
-Response shape: \{ source: "google_search_console", status, view, windowStart, windowEnd, pulledAt, totalMatchingRows, truncated, matchStatus, queries: [\{ searchQuery, page (null on "queries"), googleImpressions, googleClicks, googlePosition, matchedTrackedQuestionId, matchedTrackedQuestionText, matchMethod \}], pages: [\{ page, urls, googleImpressions, googleClicks, googlePosition \}] \}.
+Query rows also carry monthlySearches: Google's average monthly searches for the query across the whole market (not just searches where the brand showed), with where the number came from: the brand's own Semrush or Ahrefs upload (used first), or DataForSEO (Google Ads data). null means we have no number, never zero. Pass lookUpMissing: true to look up rows without a number through DataForSEO first; it spends from the brand's monthly allowance, needs a connection with write access, and only works on paid plans. country picks the market ("us", "uk", ...); lookUpMissing defaults to "us". When you quote a volume, say where it came from.
+
+Response shape: \{ source: "google_search_console", status, view, windowStart, windowEnd, pulledAt, totalMatchingRows, truncated, matchStatus, queries: [\{ searchQuery, page (null on "queries"), googleImpressions, googleClicks, googlePosition, matchedTrackedQuestionId, matchedTrackedQuestionText, matchMethod, monthlySearches: \{ volume, source: "semrush" | "ahrefs" | "dataforseo", country \} | null \}], pages: [\{ page, urls, googleImpressions, googleClicks, googlePosition \}], volumeLookup: \{ lookedUp, alreadyKnown, costUsd, skipped, error \} | null, monthlySearchesStatus: "ok" | "unavailable" ("unavailable" = the volumes could not be read; not zero) \}.
 
 Example: calling with \{ pageContains: "/pricing", limit: 10 \} returns the 10 query_pages rows with the most Google impressions on pricing pages; \{ queryContains: "citable" \} returns per-query totals for searches containing "citable".
 
@@ -38,3 +40,5 @@ Example: calling with \{ pageContains: "/pricing", limit: 10 \} returns the 10 q
 | `queryContains` | `string` | no | — | Only Google search queries containing this text (case-insensitive). Not used on view "pages". |
 | `limit` | `integer` | no | — | Max rows, sorted by Google impressions. Defaults to 25, max 100. |
 | `matchTrackedQuestions` | `boolean` | no | — | Query views: add an inferred match to a tracked question on each row. Defaults to true. |
+| `country` | `string` | no | — | Two-letter market for monthlySearches, e.g. "us" or "uk". Omit to use any market we have a number for. |
+| `lookUpMissing` | `boolean` | no | — | Query views: look up monthly searches for rows without a number through DataForSEO first. Spends from the brand's monthly allowance; needs write access; paid plans only. Defaults to false. |
