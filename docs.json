@@ -9,6 +9,14 @@
     "dark": "#0b1220"
   },
   "favicon": "/favicon.svg",
+  "navbar": {
+    "links": [
+      {
+        "label": "Ask Citable's agent in ChatGPT",
+        "href": "https://chatgpt.com/b/citable"
+      }
+    ]
+  },
   "navigation": {
     "tabs": [
       {
