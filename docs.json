@@ -167,5 +167,11 @@
     "socials": {
       "website": "https://getcitable.com"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/mcp/writes/recommend-paid-ad-strategy",
+      "destination": "/mcp/reads/recommend-paid-ad-strategy"
+    }
+  ]
 }
