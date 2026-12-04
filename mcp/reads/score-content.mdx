@@ -17,6 +17,7 @@ What you get back (structuredContent):
 - gates: the NON-NEGOTIABLES (answer-first, evidence present, right-sized, unique insight, answers-target-questions). status = 'pass' | 'fail' | 'unverified'. A failed gate holds the score down (capped: true): do not ship until gates pass. The score is a quality floor, not a vanity number.
 - dimensions: each scored 0-100 with the scorer's 'why' + a concrete 'fix' for the weak ones. Fix THESE specifically rather than guessing.
 - suggestions: the highest-leverage fixes, biggest gaps first.
+- brandFacts: the draft's claims about the brand checked against its approved Brand Truth entries. Each issue is 'contradicts' (names the entry it breaks) or 'unsupported' (a specific brand claim nothing approved backs), with a fix. A contradiction means do not ship. checked=false when the brand has no approved entries yet.
 
 Pass content_id (a Citable content id, as returned by create_content_draft, emit_content, or list_content) to additionally score PROMPT FIT — how directly the content answers the brand's tracked target questions — and to pull the row's audience. This is the highest-value signal: content that answers the questions the brand is actually losing gets cited. Without content_id, prompt-fit is skipped.
 
