@@ -1,0 +1,26 @@
+---
+title: "estimate_cost"
+sidebarTitle: "estimate_cost"
+description: "Works out what a tracking setup costs in credits, before anything is bought or changed."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Works out what a tracking setup costs in credits, before anything is bought or changed. Free and read-only: it saves nothing and starts nothing.
+
+Give it the tracked questions, the AI assistants (chatgpt, perplexity, claude, gemini, grok, google_aio), the locations (default 1) and how often to scan (daily, three_times_a_week, twice_a_week, weekly, every_two_weeks, monthly; default weekly). It returns the credits one scan uses, the credits a month of scans uses, the smallest plan that fits with its price, what that plan leaves for Brand Agent work, and, when the setup does not fit this workspace's plan, the nearest setup that does.
+
+Use it before adding questions, assistants or locations, before changing how often scans run, and whenever the person asks what a plan or a setup would cost. To see what the workspace has left, call get_balance. To get a payment link for a plan or a pack, call prepare_checkout: it only prepares the link, and the person pays.
+
+Response shape: \{ available, input, rates[], creditsPerScan, scansPerMonth, creditsPerMonth, smallestPlan, yourPlan, nearestFit, plans[], packs[], message \}.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `questions` | `integer` | yes | — | How many tracked questions. |
+| `assistants` | `'chatgpt' \| 'perplexity' \| 'claude' \| 'gemini' \| 'grok' \| 'google_aio'[]` | yes | — | The AI assistants to ask, by code. |
+| `locations` | `integer` | no | — | How many locations each question is asked in. Default 1. |
+| `frequency` | `'daily' \| 'three_times_a_week' \| 'twice_a_week' \| 'weekly' \| 'every_two_weeks' \| 'monthly'` | no | — | How often to scan. Default weekly. |

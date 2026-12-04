@@ -1,0 +1,25 @@
+---
+title: "get_balance"
+sidebarTitle: "get_balance"
+description: "Returns this workspace's credits: what is left, what is held for scheduled scans, what is free to spend now, the period and when it resets, any packs with…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Returns this workspace's credits: what is left, what is held for scheduled scans, what is free to spend now, the period and when it resets, any packs with their expiry, the last pack bought, and what was spent this period by where the work was started (the Citable app, connected AI apps, scheduled runs, scans). Free and read-only.
+
+Two separate facts, never merge them: `scansStopOn` is the day scheduled scans stop for lack of credits (null = every scan left this period is covered), and `brandAgentPaused` is whether Brand Agent work is paused now. Scans keep running on held credits while the Brand Agent is paused.
+
+`mode` says which rules the workspace is on, and `covers` says it in a sentence: "one_balance" (one balance pays for scans and Brand Agent work) or "agent_credits" (credits pay for Brand Agent work only, scans do not use credits, and `held` is null).
+
+`creditsBackThisPeriod` is what came back this period because a shipped Brand Agent run was judged not ahead of its comparison (get_action_outcome_history has each verdict).
+
+Call it before starting work that uses credits, after a refusal, and after the person pays for a pack: `lastPurchase` shows the pack once the payment has landed. To price a tracking setup, call estimate_cost. To get a payment link, call prepare_checkout.
+
+Response shape: \{ available, mode, covers, plan, balance, held, unheld, period: \{ start, resetsAt \}, scansStopOn, scheduledScans, brandAgentPaused, enforced, metered, planCredits, rolledOver, packs[], packCredits, overdraft, lastPurchase, spendThisPeriod: \{ total, byStartedFrom[] \}, creditsBackThisPeriod, packsOnSale[] \}. Takes no arguments.
+
+## Inputs
+
+_No inputs — call with an empty argument object._

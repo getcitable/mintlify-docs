@@ -30,6 +30,8 @@ Response shape: \{ brand: \{ id, name, slug, planTier, planName, websiteUrl, des
 
 `trackingPlan` is how many answers the brand's tracking uses a month (questions × AI assistants × scans a month; Claude answers count as 3) against the plan's monthly answers, and the day scans stop if it runs out (`runsOutOn`) with a combination that fits (`suggestion`, usually weekly). Tell the person before adding questions or assistants that push it over. They change how often it scans in Citable under Analytics Setup › Run Analysis.
 
+`credits` is the workspace's credit summary: `balance` (all that is left), `held` (kept for scheduled scans; null where scans do not use credits), `unheld` (free to spend now), `resetsAt`, `scansStopOn` (the day scheduled scans stop for lack of credits, or null) and `brandAgentPaused`. The last two are separate facts: scans can keep running while the Brand Agent is paused. `mode` says which rules apply ("one_balance": credits pay for scans and Brand Agent work; "agent_credits": Brand Agent work only). It is absent for a workspace that is not shown credits. get_balance has the full reading.
+
 Takes no arguments — brand and user are resolved from the auth context.
 
 ## Inputs

@@ -1,0 +1,30 @@
+---
+title: "prepare_checkout"
+sidebarTitle: "prepare_checkout"
+description: "Prepares a payment link for a credit pack or a plan."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Prepares a payment link for a credit pack or a plan. It only prepares: nothing is bought or charged by this call, and a person completes the payment on Stripe's page. Never tell the person something was bought; tell them the link is ready and what it costs.
+
+Call it only when the person asked to buy or add credits or to start a plan, or said yes to it. Pass kind "pack" with credits (1000, 5000, 20000), or kind "plan" with plan (audit, optimize, grow) and billing ("monthly" or "yearly", default monthly).
+
+Only the workspace owner can pay. If this connection's person is the owner, the answer has `url` (a Stripe Checkout link, good for about a day; asking again for the same item returns the same link while it is open) and `total`. If they are not, the answer has `url` to the page in Citable where the owner pays and `sendToOwner`, a sentence to pass on: give them both. A pack adds credits only; it never adds questions, AI assistants or locations to a plan.
+
+After the person says they paid, call get_balance: `lastPurchase` shows a pack once the payment has landed, and `plan` shows a new plan.
+
+If Stripe can't open the page right now, `prepared` is false, `reason` is "checkout_unavailable" and `url` is the page in Citable where the owner pays.
+
+Response shape: \{ prepared, reason, kind, item, total, url, whoCanPay, youCanPay, sendToOwner, message \}.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `kind` | `'pack' \| 'plan'` | yes | — | "pack" for a credit pack, "plan" for a plan. |
+| `credits` | `integer` | no | — | For a pack: its size, one of 1000, 5000, 20000. |
+| `plan` | `'audit' \| 'optimize' \| 'grow'` | no | — | For a plan: one of audit, optimize, grow. |
+| `billing` | `'monthly' \| 'yearly'` | no | — | For a plan: how it is billed. Default monthly. |

@@ -10,12 +10,12 @@ description: "Starts a scan now: Citable asks the brand's AI assistants every tr
 
 Starts a scan now: Citable asks the brand's AI assistants every tracked question and saves their answers, instead of waiting for the next scheduled scan. Use it after the person adds or changes questions, personas or competitors and wants results today.
 
-It uses one of the plan's on-demand runs (the dry run says how many are left and when they reset) and counts toward the plan's monthly answer budget. A scan takes from a few minutes to about an hour; check progress with get_brand_visibility (scanProgress), then read results with next_actions or get_opportunity_map.
+A scan uses credits, and the dry run says how many (`credits`: what this scan uses and what is free to spend; credits held for scheduled scans are not spent by a scan started by hand). A scan takes from a few minutes to about an hour; check progress with get_brand_visibility (scanProgress), then read results with next_actions or get_opportunity_map.
 
-ALWAYS call it with \{ dryRun: true \} first and tell the person what it will run (questions, AI assistants, runs left); start it only after their explicit yes.
+ALWAYS call it with \{ dryRun: true \} first and tell the person what it will run and what it uses; start it only after their explicit yes. A scan that can't start for a limit answers with `refusal`: a stable code, what is left, what the scan needs and when it resets.
 
 ## Inputs
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `dryRun` | `boolean` | no | — | true = say what the scan would run and how many runs are left, and start nothing. Always dry-run first. |
+| `dryRun` | `boolean` | no | — | true = say what the scan would run and what it uses, and start nothing. Always dry-run first. |
