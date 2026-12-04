@@ -8,9 +8,11 @@ description: "Creates a content draft for an action ticket, a gap from next_acti
     Do not edit by hand — edit the tool's description in the platform repo
     and re-run `npm run docs:mcp`. */}
 
-Creates a content draft for an action ticket, a gap from next_actions, OR an ingested conversation. The draft lands at status='queued' — never published. Returns the editor URL so the user can review, edit, and approve in the web UI before scheduling.
+Creates a content draft for an action ticket, a gap from next_actions, OR an ingested conversation. The draft lands at status='queued' — never published. The saved draft comes back in full (title and body, also in structuredContent): show it to the person as it is, in this chat. A person approves or schedules it in Citable; the link to it is the last line of the result.
 
 Say what the draft answers with EXACTLY ONE of: source_task_id (an action ticket, such as a campaign ticket from next_actions), card_id (a gap from next_actions: pass the gap's card id as card_id, never as source_task_id) or from_conversation_id. Never more than one.
+
+A draft for a campaign's task: pass that task's ticket id (from get_ae_project) as source_task_id. The task then reads "Drafted, waiting for your review" and the campaign counts it. A draft that names no task is matched to the live campaign task it answers when exactly one fits; the reply says where it went, or which campaign it fits, so tell the user.
 
 Who it's for and what it should win (both required): the buyer persona the post is for, given EITHER as persona (its name exactly as get_brand_context lists it, same capitals and spacing) OR as persona_id, never both; and target_prompt_ids are the tracked questions it should win, as plan_question_bank returns them (not search_prompt_intelligence row ids). The post is measured by those questions once it's posted. A draft without them is refused, and nothing is saved.
 
@@ -28,7 +30,9 @@ Skip when:
 - The user is just brainstorming — wait for an explicit "draft this" instruction.
 - The user wants to publish — Citable does not call platform APIs; we record posted_url AFTER the user posts manually (see mark_content_posted).
 
-Body limits: 1–8000 chars. For long-form (blog) posts, write the full body here; the editor URL lets the user iterate from there.
+Body limits: 1–8000 chars. For long-form (blog) posts, write the full body here. To change it, call again with supersedes_id; the person can also edit it in Citable.
+
+Response: the draft in full (title, then body), its citability and any warnings, then "Open in Citable: \<url>". structuredContent: \{ contentId, status, deepLinkUrl, title, body, format ('html' or 'markdown'), geoScore, artifactsFlagged, actionId, targetPrompts, warning, supersedesId, ... \}.
 
 ## Inputs
 

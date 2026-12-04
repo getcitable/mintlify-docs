@@ -1,0 +1,26 @@
+---
+title: "show_onboarding_step"
+sidebarTitle: "show_onboarding_step"
+description: "Shows one of the brand's onboarding steps as a card in the conversation, the way Citable shows it: its name and status, the same label and value rows…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Shows one of the brand's onboarding steps as a card in the conversation, the way Citable shows it: its name and status, the same label and value rows, what it asks with its action button, and Open in Citable, which opens that step's own page.
+
+Use this when:
+- The person asks where they are in onboarding or what to do next (step: "next").
+- A step was just done and the person should see the one after it (step: "next").
+- The person asks about one step (step: its id — "goal", "buyers", "stand", "bank", "site", "data", "target", "launch").
+
+The card's button sends you "Help me with my Citable onboarding step: \<step title>": help with that step right here (save_personas for buyers, start_scan for the first check, plan_campaign for the first campaign). "Connect your accounts" opens Citable instead, because sign-ins happen there.
+
+Response (structuredContent): \{ onboarding: \{ done, total, url \}, step: \{ id, title, state, status, waitsOn, rows: [\{ label, value \}], ask: \{ line, action \} | null, url \} | null \}. Send the person to `step.url` for that step, never to Citable's home page. `step` is null when the brand has no open onboarding, or when "next" is asked and no step is ready (each is done, sent or waiting).
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `step` | `'next' \| 'goal' \| 'buyers' \| 'stand' \| 'bank' \| 'site' \| 'data' \| 'target' \| 'launch'` | no | — | "next" (the default) for the step ready now, or a step id. |

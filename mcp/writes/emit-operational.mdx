@@ -1,14 +1,14 @@
 ---
 title: "emit_operational"
 sidebarTitle: "emit_operational"
-description: "Emit an operational recommendation (config / setup change): records the action and adds a recommendation card to the Action Engine for review."
+description: "Emit an operational recommendation (config / setup change): records the action and adds it to Citable as a task for the team to review (deepLinkUrl opens…"
 ---
 
 {/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
     Do not edit by hand — edit the tool's description in the platform repo
     and re-run `npm run docs:mcp`. */}
 
-Emit an operational recommendation (config / setup change): records the action and adds a recommendation card to the Action Engine for review.
+Emit an operational recommendation (config / setup change): records the action and adds it to Citable as a task for the team to review (deepLinkUrl opens it).
 
 Creates a to-do for an operational change. Accepting it records the decision; the change itself is made by a person.
 
@@ -46,5 +46,5 @@ Response: \{ actionId, taskId, deepLinkUrl \}.
 | `title` | `string` | yes | — | One-line summary (max 200 chars). |
 | `description` | `string[]` | yes | — | Step-by-step instructions (1-20 steps, each max 500 chars). |
 | `effort_minutes` | `integer` | no | `15` | Estimated effort in minutes. Default 15. |
-| `priority` | `'low' \| 'medium' \| 'high' \| 'critical'` | no | `"medium"` | Priority in the Action Engine queue. Default medium. |
+| `priority` | `'low' \| 'medium' \| 'high' \| 'critical'` | no | `"medium"` | Priority among the brand's tasks in Citable. Default medium. |
 | `config_target` | `object` | no | — | JSON describing the proposed config change. |

@@ -8,13 +8,15 @@ description: "Lists the skills this brand keeps in Citable: its own (saved from 
     Do not edit by hand — edit the tool's description in the platform repo
     and re-run `npm run docs:mcp`. */}
 
-Lists the skills this brand keeps in Citable: its own (saved from any AI app and approved in Citable) and Citable's. Returns each skill's name and one-line description only, never its steps.
+Lists the skills this brand keeps in Citable: its own (saved from any AI app and approved in Citable) and Citable's. Returns each skill's title, a one-line purpose, its id and its description, never its steps.
+
+When you show or recommend skills to the person, use the title and purpose only. The id (like citable-what-changed) and the version are for get_skill: don't print them, and don't call a skill by its id. Most of the time, don't mention skills at all: do what the person asked.
 
 Use this when:
 - The person asks what skills they have, or asks for a workflow by a name you don't know.
 - A request sounds like a repeatable job (a weekly check, a report, a page review): look for a skill before working from memory.
 
-Then fetch the one that fits with get_skill. When the person names a skill, skip this and call get_skill directly.
+Then fetch the one that fits with get_skill, passing its id. When the person names a skill, skip this and call get_skill directly.
 
 ## Inputs
 

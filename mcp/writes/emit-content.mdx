@@ -32,6 +32,7 @@ Inputs:
 - body (required, 1-8000 chars): the draft. Long-form for blogs; short-form for socials.
 - title (optional): caps 200 chars. Defaults to body[:80].
 - source_task_id OR card_id OR from_conversation_id OR origin='editorial' (required: one of): what the content answers — an action ticket (such as a campaign ticket from next_actions), a gap from next_actions (pass the gap's card id as card_id, never as source_task_id), a conversation stored with ingest_conversation, or, for a news-led post that answers none of these, origin='editorial'. Use a conversation only if it actually took place; never create one just to pass this check. Without an anchor, the draft is refused with ANCHOR_MISSING.
+- A draft for a campaign's task: pass that task's ticket id (from get_ae_project) as source_task_id, and the task reads "Drafted, waiting for your review". A draft that names no task is matched to the live campaign task it answers when exactly one fits; the reply says where it went, so tell the user.
 - editorial_reason (required with origin='editorial', ≥ 8 chars): why this post is worth publishing.
 - source_url (with origin='editorial', when there is one): the news or source the post responds to.
 - action_subtype (optional): e.g. 'long_form_hub', 'reddit_spoke', 'linkedin_spoke'.
@@ -40,7 +41,9 @@ Inputs:
 - target_prompt_ids (required, at least one): integer[] of tracked-question ids on this brand, as plan_question_bank returns them (not search_prompt_intelligence row ids, which are a different id for the same question), that this content targets. The post is measured by these. A spoke passes its hub's questions (or its own).
 - override_reason (optional, ≥ 8 chars): bypass block-severity violations with audit.
 
-Response: \{ actionId, contentId, deepLinkUrl, geoScore, artifactsFlagged, validation: \{ status, violations, overrideIds \} \}. (geoScore is how likely AI answers are to cite it, 0-100; call score_content for the explainable breakdown + per-dimension fixes.)
+The saved draft comes back in full: show it to the person as it is, in this chat. A person approves or schedules it in Citable; the link to it is the last line of the result.
+
+Response: the draft in full (title, then body), its citability and any warnings, then "Open in Citable: \<url>". structuredContent: \{ actionId, contentId, deepLinkUrl, title, body, format ('html' or 'markdown'), geoScore, artifactsFlagged, validation: \{ status, violations, overrideIds \} \}. (geoScore is how likely AI answers are to cite it, 0-100; call score_content for the explainable breakdown + per-dimension fixes.)
 
 ## Inputs
 

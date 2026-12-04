@@ -80,6 +80,7 @@
               "mcp/reads/search-prompt-intelligence",
               "mcp/reads/get-opportunity-map",
               "mcp/reads/get-brand-context",
+              "mcp/reads/show-onboarding-step",
               "mcp/reads/list-brands",
               "mcp/reads/list-replies",
               "mcp/reads/list-open-items",

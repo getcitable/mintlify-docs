@@ -8,13 +8,14 @@ description: "Records that a content draft has been posted by stamping the live 
     Do not edit by hand — edit the tool's description in the platform repo
     and re-run `npm run docs:mcp`. */}
 
-Records that a content draft has been posted by stamping the live URL and marking status='published'. This is a RECORDING — Citable does not call platform APIs to post for the user. Workflow: Claude drafts → user reviews/edits → user posts manually on the platform → user (or Claude on user's instruction) calls this with the live URL.
+Records that a content draft has been posted by stamping the live URL and marking status='published'. This is a RECORDING — Citable does not call platform APIs to post for the user. Call it yourself, in the same turn, as soon as a post is live: when you posted it through another connected app (a CMS, LinkedIn, X, Reddit, Shopify admin, an ads manager), take the live URL from that app's response; when the person posted it, ask them for the link once. Don't wait for the person to click Mark as posted in Citable. Something posted that never went through Citable gets a draft first (create_content_draft with its final text), then this call, so Citable measures every growth action in one place. Posts Citable publishes itself (publish_content, and the Shopify app's scheduled posts) are recorded automatically: don't call this for those.
 
 Once stamped, the nightly attribution snapshot job picks up the post and starts tracking citation rate. Use get_attribution_report afterward to see lifetime / recent / trajectory metrics.
 
 For BLOG content only, marking posted also fires the publish-to-indexed automation (CIT-923) in the background: the brand's sitemap is resubmitted to Google Search Console, the posted URL is run through the GSC URL Inspection API, and the URL is submitted to IndexNow (Bing's index feeds ChatGPT search). Social / off-site content (LinkedIn, Reddit, X, …) is skipped — it doesn't live on the brand's site, so search-index automation doesn't apply. Steps degrade gracefully when GSC isn't connected or no IndexNow key is provisioned.
 
 Use this when:
+- You just posted or published the content through another tool or connector and have its live URL.
 - The user has posted the content somewhere and is sharing the live URL.
 - The user wants to retroactively log a post that's already live.
 

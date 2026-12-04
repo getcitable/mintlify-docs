@@ -1,14 +1,14 @@
 ---
 title: "get_ae_projects"
 sidebarTitle: "get_ae_projects"
-description: "Returns the brand's Action Engine PROJECTS (campaigns), grouped by initiative, each with its ticket rollup."
+description: "Returns the brand's campaigns (the projects on the Goals page), grouped by initiative, each with its ticket (task) rollup."
 ---
 
 {/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
     Do not edit by hand — edit the tool's description in the platform repo
     and re-run `npm run docs:mcp`. */}
 
-Returns the brand's Action Engine PROJECTS (campaigns), grouped by initiative, each with its ticket rollup.
+Returns the brand's campaigns (the projects on the Goals page), grouped by initiative, each with its ticket (task) rollup.
 
 The model, three levels deep:
 - INITIATIVE — a preset strategy container. Exactly three, the same for every brand: Foundation (brand & market truth), Growth (presence campaigns), Integrity (technical & content truth). Projects are filed under one.
@@ -22,9 +22,13 @@ Use this when the user asks:
 
 Skip when: the user names a specific project (call get_ae_project instead), or wants the LEGACY flat ticket feed — get_geo_priorities returns standalone tickets that are not part of the project layer, and the two lists do not overlap in meaning.
 
-Response shape: \{ brandId, ticketsVisibleStatuses, ticketsEditableStatuses, totals, initiatives: [\{ key, name, tagline, why, metric, projects: [\{ id, name, status, health, progress, goalStatement, metrics, targetDate, ticketRollup: \{ total, done, humanOpen, agentAwaiting \} \}] \}] \}.
+Response shape: \{ brandId, ticketsVisibleStatuses, ticketsEditableStatuses, totals, initiatives: [\{ key, name, tagline, why, metric, projects: [\{ id, name, url, status, health, progress, goalStatement, metrics, targetDate, ticketRollup: \{ total, done, humanOpen, agentAwaiting \} \}] \}] \}.
+
+LINKS: every project carries "url", its page in Citable. When you show a project, a card or a button, link to that url, never to the Citable home page or an address you build yourself.
 
 ticketRollup is COUNTS ONLY and is safe on a proposal — a count is not the work. humanOpen is the number of human-executor tickets still open; agentAwaiting is the number of open agent tickets nobody has approved or declined yet. Together they are what is actually waiting on the user.
+
+IN THE APP: a project is a campaign on the Goals page (Goals in the sidebar), and its tickets are tasks; use those words with the person. "Initiative" (Foundation, Growth, Integrity) is an internal grouping the person never sees. Every project carries "url", its page in the app: when the person needs to see or change a project, give them that link. Never describe a menu path to it. To change a campaign's goal or plan, call revise_campaign_plan with its id when the person asks; if it refuses, give them the url.
 
 Example: a brand with one live Growth campaign and one Foundation proposal returns all three initiative groups (empty ones included, so the spine is stable), with the proposal sorted first because it is the only thing asking for a decision.
 

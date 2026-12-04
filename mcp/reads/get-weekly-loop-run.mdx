@@ -1,16 +1,18 @@
 ---
 title: "get_weekly_loop_run"
 sidebarTitle: "get_weekly_loop_run"
-description: "How a weekly loop run is going: status \"working\", \"completed\" or \"failed\", and once it's done what it drafted (drafts_created, actions by tool), its…"
+description: "How a weekly loop run is going: status \"working\", \"completed\" or \"failed\", and once it's done what it drafted (drafts_created, actions by tool, and each…"
 ---
 
 {/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
     Do not edit by hand — edit the tool's description in the platform repo
     and re-run `npm run docs:mcp`. */}
 
-How a weekly loop run is going: status "working", "completed" or "failed", and once it's done what it drafted (drafts_created, actions by tool), its summary, and approve_url, where a person approves the drafts. Pass the run_id from start_weekly_loop, or nothing for this brand's newest run. While status is "working", wait poll_after_seconds and ask again.
+How a weekly loop run is going: status "working", "completed" or "failed", and once it's done what it drafted (drafts_created, actions by tool, and each draft in full), its summary, and approve_url, where a person approves the drafts. Pass the run_id from start_weekly_loop, or nothing for this brand's newest run. While status is "working", wait poll_after_seconds and ask again.
 
-Response shape: \{ run_id, status, started_at, finished_at, drafts_created, actions, summary, error, approve_url, poll_after_seconds \} or \{ run: null \} when the brand has no runs.
+Once it's completed, show the person each draft as it is, in this chat; they approve them in Citable. Some AI apps get the count only, without the drafts or the summary.
+
+Response shape: \{ run_id, status, started_at, finished_at, drafts_created, actions, summary, error, approve_url, poll_after_seconds, drafts?: [\{ id, title, type, format ('html' or 'markdown'), body \}] \} or \{ run: null \} when the brand has no runs.
 
 ## Inputs
 

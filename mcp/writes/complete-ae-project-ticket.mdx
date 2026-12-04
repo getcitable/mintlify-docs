@@ -1,14 +1,14 @@
 ---
 title: "complete_ae_project_ticket"
 sidebarTitle: "complete_ae_project_ticket"
-description: "Sets the status of a ticket that belongs to an Action Engine project."
+description: "Sets the status of a ticket (a task, on screen) that belongs to a campaign on the Goals page."
 ---
 
 {/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
     Do not edit by hand — edit the tool's description in the platform repo
     and re-run `npm run docs:mcp`. */}
 
-Sets the status of a ticket that belongs to an Action Engine project. Accepts todo, in_progress, or done.
+Sets the status of a ticket (a task, on screen) that belongs to a campaign on the Goals page. Accepts todo, in_progress, or done.
 
 Get ticketId from get_ae_project — the id is only served once the project is live.
 
@@ -20,7 +20,7 @@ Requires an API key with the "write" scope.
 
 Response shape: \{ ticket: \{ id, status, executor, projectId \}, progress, spokeLedgerId \}. spokeLedgerId is null whenever no spoke was recorded (agent ticket, no ledger hub, or not a fresh transition into done).
 
-Skip when: the ticket is a legacy standalone ticket (use approve_ticket / dismiss_ticket), or the user wants to approve/launch the PROJECT itself — that gate lives in the Citable web UI.
+Skip when: the ticket is a legacy standalone ticket (use approve_ticket / dismiss_ticket), or the user wants to approve/launch the PROJECT itself — that gate lives on the project's page in the app: its "url" from get_ae_project.
 
 ## Inputs
 
