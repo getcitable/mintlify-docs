@@ -17,7 +17,9 @@ Use this when:
 
 The card's button sends you "Help me with my Citable onboarding step: \<step title>": help with that step right here (save_personas for buyers, start_scan for the first check, plan_campaign for the first campaign). "Connect your accounts" opens Citable instead, because sign-ins happen there.
 
-Response (structuredContent): \{ onboarding: \{ done, total, url \}, step: \{ id, title, state, status, waitsOn, rows: [\{ label, value \}], ask: \{ line, action \} | null, url \} | null \}. Send the person to `step.url` for that step, never to Citable's home page. `step` is null when the brand has no open onboarding, or when "next" is asked and no step is ready (each is done, sent or waiting).
+Response (structuredContent): \{ onboarding: \{ done, total, url \}, step: \{ id, title, state, status, waitsOn, rows: [\{ label, value \}], ask: \{ line, action \} | null, url \} | null, readiness: \{ headline, blockers, fixes: [\{ id, title, goal, blocker \}], scope, url, checkedDaysAgo \} | null \}.
+
+`readiness` is the brand's saved Agent Readiness check: the first result a new brand has, often while its first check is still running. Say it with the first-check and site steps, blockers first. A blocker stops AI reading the site; the other fixes are extras. Never say a clean check means AI will name the brand (`readiness.scope`). Send the person to `step.url` for that step, never to Citable's home page. `step` is null when the brand has no open onboarding, or when "next" is asked and no step is ready (each is done, sent or waiting).
 
 ## Inputs
 
