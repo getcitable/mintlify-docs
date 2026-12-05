@@ -30,6 +30,12 @@
             ]
           },
           {
+            "group": "Guides",
+            "pages": [
+              "guides/front-desk-agent"
+            ]
+          },
+          {
             "group": "Concepts",
             "pages": [
               "concepts/how-ai-citations-work",

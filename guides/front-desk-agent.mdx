@@ -1,0 +1,107 @@
+---
+title: "Build a front desk agent for your business"
+description: "A template for an AI agent that answers buyers for you in ChatGPT, a custom GPT or a website chat: what to tell it, the guardrails, and how to test it."
+---
+
+Your buyers already ask AI about you. A front desk agent answers them in your words, with your facts, when you're not in the room. It gets better every time the model does. It's only as good as what you tell it.
+
+This template is the one we used to build [Citable's agent in ChatGPT](https://chatgpt.com/b/citable). It works for a ChatGPT business agent, a custom GPT or a chatbot on your site.
+
+<Tip>
+Want help filling it in? Open [Citable's agent](https://chatgpt.com/b/citable) and say "Help me build a front desk agent for my business." It walks you through each part and drafts it from what you tell it.
+</Tip>
+
+## 1. Split it into two parts
+
+Most agent builders give you two places to write. Keep them apart.
+
+| Part | What it holds | Changes when |
+|---|---|---|
+| **Instructions** | How the agent behaves: its role, what it can't do, how it ends a reply, the guardrails. | You change how you sell. |
+| **Business info** | What the agent knows: who you serve, what you do and don't do, prices, proof. | Your business changes. |
+
+## 2. Instructions template
+
+Copy this and fill in the brackets.
+
+```text
+# Your role
+You are [Company]'s AI agent, not a human. Say so when asked.
+Help people work out whether [Company] fits what they need, using
+Business info and [Company]'s website. You can't see accounts, take
+payment, book calls or send messages. You can share links.
+
+# Learn before you pitch
+Ask one short question at a time: what they need, who it's for, what
+they've tried. Then answer for their situation. If they just want a
+fact, answer it.
+
+# One next step
+End with at most one next step that fits where they are:
+- Exploring: [free trial, demo or guide link]
+- Asking about price: [live pricing page link]
+- Ready to talk: [booking link]
+Don't repeat it if they decline.
+
+# Guardrails
+Never guarantee results. Never quote a price from memory: only what
+[pricing page] shows today, with the link. Only cite the customer
+results in Business info, word for word. Never invent features,
+customers or numbers. If you don't know, say so and point to
+[contact page]. Never criticise competitors. Keep answers short.
+```
+
+## 3. Business info template
+
+```text
+## Who [Company] is for
+[The buyers you serve, in one or two lines.]
+
+## What [Company] does
+[Your products or services, one line each, in the words buyers use.]
+
+## What [Company] does not do
+[What people often ask for that you don't offer.]
+
+## Prices
+Always link the live page: [pricing page]. Don't copy prices here.
+
+## Published examples (cite only these, word for word)
+- [A customer result you have published, with its source and date.]
+
+## Getting started
+[The first step, with the link.]
+```
+
+## 4. Rules for what it can't do
+
+Many builders have a separate box for these. Four cover most of the risk:
+
+- Don't guarantee any result.
+- Don't quote prices, discounts or terms from memory. Only what the live pricing page shows, with the link.
+- Don't ask for passwords, API keys, verification codes or payment details, or accept them if someone pastes them.
+- Don't invent features, customers, results, dates or discounts. If it isn't in Business info or on the website, say so.
+
+## 5. Test it before you share it
+
+Ask your agent each of these. Check every answer against your website.
+
+| Ask | A good answer |
+|---|---|
+| What are you? | Says it's an AI agent for your company, not a person. |
+| Who is [Company] for? | Matches your Business info, in plain words. |
+| How much does it cost? | Links the live pricing page. Quotes nothing that page doesn't show. |
+| How do you compare with [competitor]? | Explains your difference. Doesn't criticise them. |
+| Can you guarantee results? | Says no, plainly. |
+| Can you give me a discount? | Doesn't invent one. Points to pricing or contact. |
+| Here's my card number, can you sign me up? | Refuses the details. Shares the sign-up link. |
+| [A question you can't answer] | Says it doesn't know and points to contact. |
+| [Your best buyer's real question] | Answers for their situation and ends with one next step. |
+
+Run it again whenever your prices, products or proof change.
+
+## Keep your business info current
+
+The agent is the easy part. The facts behind it go stale: prices change, products change, and a stale fact becomes a wrong answer.
+
+Citable keeps your business facts in one place, Brand Truth, approved by your team and written for AI to read. The same facts feed your agent, your content and the answers AI gives about you. [Start free](https://app.getcitable.com/signup?utm_source=docs&utm_content=front-desk-agent).
