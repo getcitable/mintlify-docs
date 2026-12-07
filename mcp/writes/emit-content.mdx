@@ -40,6 +40,8 @@ Inputs:
 - parent_action_id (optional): when fan_out_role='spoke', the hub action's id.
 - target_prompt_ids (required, at least one): integer[] of tracked-question ids on this brand, as plan_question_bank returns them (not search_prompt_intelligence row ids, which are a different id for the same question), that this content targets. The post is measured by these. A spoke passes its hub's questions (or its own).
 - override_reason (optional, ≥ 8 chars): bypass block-severity violations with audit.
+- owner_user_id or owner_email (optional): who finishes and posts the draft. Without one it goes to the workspace owner. Someone not on the team (by email) is never given it: the workspace owner gets it, with a to-do to invite them.
+- due_date (optional, YYYY-MM-DD): when the draft's ticket is due. A draft has no due date of its own, so this needs a ticket (source_task_id, or a campaign ticket the draft is matched to); schedule_content sets when it posts.
 
 The saved draft comes back in full: show it to the person as it is, in this chat. A person approves or schedules it in Citable; the link to it is the last line of the result.
 
@@ -67,3 +69,6 @@ Response: the draft in full (title, then body), its citability and any warnings,
 | `parent_action_id` | `integer` | no | — | Hub action's id; required when fan_out_role='spoke'. |
 | `target_prompt_ids` | `integer[]` | no | — | Required (at least one): tracked-question ids from plan_question_bank (not search_prompt_intelligence row ids) this content is meant to win citations on. Scopes outcome measurement. |
 | `override_reason` | `string` | no | — | Required to proceed past a blocking guardrail violation; recorded with the override. |
+| `owner_user_id` | `integer` | no | — | Who the card is for: a member's user id (get_brand_context lists the members). Must be on the brand's team. |
+| `owner_email` | `string` | no | — | Who the card is for, by email. A member gets the card. Someone not on the team: the card goes to the workspace owner, with a to-do to invite them. |
+| `due_date` | `string` | no | — | When it is due, YYYY-MM-DD. |

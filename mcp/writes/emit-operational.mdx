@@ -35,6 +35,8 @@ Inputs:
 - effort_minutes (optional, default 15): estimated effort.
 - priority (optional, default 'medium').
 - config_target (optional): JSON describing the proposed setting change. Recorded on the action so the user can later apply it.
+- owner_user_id or owner_email (optional): who the card is for. Without one it goes to the workspace owner. Someone not on the team (by email) is never given the card: the workspace owner gets it, with a to-do to invite them.
+- due_date (optional, YYYY-MM-DD).
 
 Response: \{ actionId, taskId, deepLinkUrl \}.
 
@@ -48,3 +50,6 @@ Response: \{ actionId, taskId, deepLinkUrl \}.
 | `effort_minutes` | `integer` | no | `15` | Estimated effort in minutes. Default 15. |
 | `priority` | `'low' \| 'medium' \| 'high' \| 'critical'` | no | `"medium"` | Priority among the brand's tasks in Citable. Default medium. |
 | `config_target` | `object` | no | — | JSON describing the proposed config change. |
+| `owner_user_id` | `integer` | no | — | Who the card is for: a member's user id (get_brand_context lists the members). Must be on the brand's team. |
+| `owner_email` | `string` | no | — | Who the card is for, by email. A member gets the card. Someone not on the team: the card goes to the workspace owner, with a to-do to invite them. |
+| `due_date` | `string` | no | — | When it is due, YYYY-MM-DD. |

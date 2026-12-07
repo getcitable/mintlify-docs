@@ -150,6 +150,7 @@
               "mcp/writes/emit-paid",
               "mcp/writes/import-prompts",
               "mcp/writes/archive-prompts",
+              "mcp/writes/assign-card",
               "mcp/writes/save-personas",
               "mcp/writes/save-competitors",
               "mcp/writes/set-growth-goal",

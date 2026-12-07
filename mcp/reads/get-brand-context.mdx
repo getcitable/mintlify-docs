@@ -22,7 +22,9 @@ Use this when the user asks:
 
 Skip when the user wants metrics (use get_brand_visibility) or a to-do list (use get_geo_priorities).
 
-Response shape: \{ brand: \{ id, name, slug, planTier, planName, websiteUrl, description, industry, differentiators[] \}, personas[], accounts[], recentKnowledge[], memories[], activeCompetitors[], brandTruth, performanceFiles[] \}.
+Response shape: \{ brand: \{ id, name, slug, planTier, planName, websiteUrl, description, industry, differentiators[] \}, personas[], accounts[], recentKnowledge[], memories[], activeCompetitors[], team[], brandTruth, performanceFiles[] \}.
+
+`team` lists the members a card can go to (userId, name, role); pass a userId as owner_user_id to assign_card or an emit_* tool.
 
 Each persona carries `approved`: whether the team approved it as one of their buyers (Onboarding's "Know your buyers" step is done once every one is). An owner or admin approves them with save_personas. `brandTruth` counts the brand's facts: approved (what score_content checks drafts against), waiting for approval, and in use but never checked; save_brand_truth lists and approves them and sets the description, industry and differentiators. set_growth_goal sets the growth goal. `performanceFiles` says which AI performance files (ChatGPT Business Hub, Bing AI Performance, Search Console Generative AI, Bing's query exports) are added, missing or out of date; save_ai_performance_report adds them.
 

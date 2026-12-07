@@ -24,6 +24,8 @@ Skip when:
 
 Persona guardrails: persona_id + intent are REQUIRED. A blocking violation halts the call unless override_reason (≥ 8 chars) is provided; overrides are recorded.
 
+Owner: none to set. This belongs to the channel's owner, the person who posts and spends on it. To give someone a card, use emit_content, emit_technical, emit_operational or assign_card.
+
 Inputs:
 - persona_id (required): the buyer persona this reply is aimed at — one of the personas get_brand_context lists for this brand.
 - voice_persona_id (optional): the voice persona the reply speaks as. Omit for brand voice.

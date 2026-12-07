@@ -1,0 +1,33 @@
+---
+title: "assign_card"
+sidebarTitle: "assign_card"
+description: "Gives a card to a person on the brand's team, and sets when it is due."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Gives a card to a person on the brand's team, and sets when it is due. A card is a ticket or a draft.
+
+Inputs (one card):
+- ticket_code (e.g. "GEO-124") or task_id: a ticket.
+- content_id: a draft.
+Who and when (at least one):
+- owner_user_id: a member's user id (get_brand_context lists the members).
+- owner_email: a member by email. Someone not on the team is never given the card: it stays with the workspace owner, who gets a to-do to invite them. Citable sends no invite itself.
+- due_date (YYYY-MM-DD): tickets only. A draft has no due date; schedule_content sets when it posts.
+
+Use this when: the user says who should do a ticket or finish a draft, or moves a due date.
+Skip when: creating a new card (the emit_* tools take the same owner fields). Outreach replies and paid ads belong to the channel's owner and have no card owner.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `ticket_code` | `string` | no | — | Ticket code, e.g. "GEO-051". |
+| `task_id` | `integer` | no | — | Ticket id (taskId from an emit_* reply). |
+| `content_id` | `integer` | no | — | Draft id (contentId from emit_content or list_content). |
+| `owner_user_id` | `integer` | no | — | Who the card is for: a member's user id (get_brand_context lists the members). Must be on the brand's team. |
+| `owner_email` | `string` | no | — | Who the card is for, by email. A member gets the card. Someone not on the team: the card goes to the workspace owner, with a to-do to invite them. |
+| `due_date` | `string` | no | — | When it is due, YYYY-MM-DD. |
