@@ -30,9 +30,17 @@ Response shape: \{ windowDays, brandVisibility, citationShare, avgBrandRank, tra
 
 Example: calling with \{ windowDays: 7, persona: "SMB founder" \} narrows the persona section to matches of "SMB founder" (case-insensitive).
 
+TARGET VS CONTROL. Pass `tag` (a custom tag name from list_custom_tags) or `campaignId` (a project from get_ae_projects whose test tag was named with save_custom_tag) to get the test readout INSTEAD of the summary: visibility and citation share per tag value for each of the latest full scans, side by side, and whether the target vs control gap is beyond sampling noise (the same test as the prompt trend). Values named Target and Control are compared unless `target` / `control` name others. Use it when the user asks whether a campaign worked, or how its target questions compare with the ones left alone. Response shape in this mode: \{ tagReadout: \{ tag, values[], target, control, scans[\{ jobId, date, values[\{ value, answers, mentions, visibility, totalCitations, brandCitations, citationShare \}], verdict, citationVerdict \}], overall, summary \} \}. verdict.status is ahead, behind, within_noise, too_few or not_comparable; report within_noise and too_few as "no proven gap yet", never as a win.
+
 ## Inputs
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `windowDays` | `integer` | no | — | How many days back to compute the summary. Defaults to 30. |
 | `persona` | `string` | no | — | Filter personaCitationRates to this persona name (case-insensitive match). |
+| `tag` | `string` | no | — | A custom tag name: return the target vs control readout for its values instead of the summary. |
+| `campaignId` | `integer` | no | — | A project id: return the readout for that campaign's test tag. |
+| `target` | `string` | no | — | The tag value to treat as the target group. Default: the value named Target. |
+| `control` | `string` | no | — | The tag value to treat as the control group. Default: the value named Control. |
+| `scans` | `integer` | no | — | How many of the latest scans to show in the readout. Defaults to 6. |
+| `since` | `string` | no | — | Readout: only scans started on or after this date, YYYY-MM-DD. |

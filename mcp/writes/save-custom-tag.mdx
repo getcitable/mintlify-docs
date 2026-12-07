@@ -12,6 +12,8 @@ Create a custom tag for grouping the brand's tracked questions (one value per qu
 
 Write a one-line definition for every value that says which questions get it, from their wording; the AI fill reads only these. Use fillWithAi to fill the tag across every question right after saving. Show the user the tag and its values first and save only once they agree. Needs the brand's owner or admin. At most 20 values per tag.
 
+For a campaign's control group, make one tag per test (e.g. "Dec test: pouch") with values Target, Control and Not in test, pass campaignId so that campaign keeps it as its own test tag, then set the values with set_custom_tag_value. Read the result with get_brand_visibility (campaignId).
+
 ## Inputs
 
 | Field | Type | Required | Default | Description |
@@ -21,3 +23,4 @@ Write a one-line definition for every value that says which questions get it, fr
 | `values` | `object[]` | no | — | Values to add, or to update by name. |
 | `removeValues` | `string[]` | no | — | Value names to delete; questions holding them become empty. |
 | `fillWithAi` | `boolean` | no | — | Fill the tag across every question after saving. |
+| `campaignId` | `integer` | no | — | A project id (get_ae_projects): make this tag that campaign's test tag, replacing any it had. |
