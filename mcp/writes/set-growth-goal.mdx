@@ -1,0 +1,33 @@
+---
+title: "set_growth_goal"
+sidebarTitle: "set_growth_goal"
+description: "Sets the brand's growth goal: what it counts, where it starts, the target and the date, and whether Citable's goals agent works on it every week."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Sets the brand's growth goal: what it counts, where it starts, the target and the date, and whether Citable's goals agent works on it every week. The brand has one goal at a time; this changes it in place, so its campaigns stay under it. The goal Citable set at sign-up (setByCitable in get_brand_context's growthGoal) becomes the person's own goal, and Onboarding's "Set your target" step reads Done.
+
+- title: the goal in the person's words, e.g. "More AI shoppers start a self-serve design".
+- event: the conversion it counts from AI traffic, by its key event name (e.g. design_saved, enter_designer). Omit it to keep what the goal counts now. An event the brand doesn't have is refused with the ones it has.
+- baseline: where it starts. Omit it to use today's number (last 4 weeks).
+- target and targetDate (YYYY-MM-DD): the number to reach and by when. The target must be beyond the baseline.
+- statement: optional, what reaching it leads to (e.g. "Leads to more self-serve orders").
+- agentOn: true turns the goals agent on (it plans and drafts work toward the goal weekly), false turns it off.
+
+Only an owner or admin of the brand can set the goal; anyone else is refused. Agree the numbers with the person first. ALWAYS call with \{ dryRun: true \}, show them the before and after, and run it for real only after their yes. get_brand_context shows the new goal at once.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `title` | `string` | yes | — | The goal in the person's words. |
+| `event` | `string` | no | — | Key event to count from AI traffic, e.g. design_saved. Omit to keep what the goal counts. |
+| `baseline` | `number` | no | — | Starting number. Omit to use today's number (last 4 weeks). |
+| `target` | `number` | yes | — | The number to reach. |
+| `targetDate` | `string` | yes | — | YYYY-MM-DD, after today and within 366 days. |
+| `statement` | `string` | no | — | What reaching it leads to, in a sentence. |
+| `agentOn` | `boolean` | no | — | true = the goals agent works on it every week; false = off. Omit to leave as is. |
+| `dryRun` | `boolean` | no | — | true = report what would change and write nothing. Always dry-run first. |

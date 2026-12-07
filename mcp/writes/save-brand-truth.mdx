@@ -1,0 +1,26 @@
+---
+title: "save_brand_truth"
+sidebarTitle: "save_brand_truth"
+description: "Reads and approves the brand's Brand Truth: the facts about the brand (who it is, what it offers, what makes it different) that every draft is checked…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Reads and approves the brand's Brand Truth: the facts about the brand (who it is, what it offers, what makes it different) that every draft is checked against, plus its core profile (description, industry, differentiators).
+
+- No arguments: lists the facts with their ids and state: approved, waiting (proposed from the site or a chat, not in use until approved) or in use but never checked. Anyone on the brand can read it.
+- approve: fact ids the person approves, or approveAll: true for every fact not yet approved. This is the Keep button in Citable's Brand Truth page, in bulk. score_content checks drafts only against approved facts, so a brand with none approved gets no fact check.
+- profile: \{ description, industry, differentiators \} sets the core profile get_brand_context shows. Differentiators replace the list. Write them from what the brand's own pages or the person say, never invent them.
+
+Approving and setting the profile need an owner or admin of the brand; anyone else is refused. Show the person the facts (or the profile change) and act only on their yes: ALWAYS call with \{ dryRun: true \} first. get_brand_context shows the change at once.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `approve` | `integer[]` | no | — | Fact ids to approve (owner or admin only). |
+| `approveAll` | `boolean` | no | — | true = approve every fact not yet approved (owner or admin only). |
+| `profile` | `object` | no | — | The core profile to set (owner or admin only). |
+| `dryRun` | `boolean` | no | — | true = report what would change and write nothing. Always dry-run before a write. |

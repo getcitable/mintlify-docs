@@ -14,6 +14,8 @@ Adds, edits and archives the brand's personas: the buyer types its tracked quest
 - update: change a persona's fields by personaId. Names can't change: archive and add instead.
 - archive: personaIds to retire. A persona's questions are NOT archived with it: they keep running and keep their plan slots until you archive them with archive_prompts. The answer lists how many each archived persona still has.
 
+- approve: persona ids the person approves as their buyers, or approveAll: true for every active persona not yet approved. This is Onboarding's "Know your buyers" step: it reads Done once every buyer is approved, and the person's team sees "Approved" in Citable. Only an owner or admin of the brand can approve; anyone else is refused. Show the person the buyers (get_brand_context lists each with approved or not) and approve only what they said yes to, never on your own judgment. Approving changes no question.
+
 The plan's persona limit holds. To swap personas on a full plan, archive and add in the same call. ALWAYS call it with \{ dryRun: true \} first, show the person what would change, and run it for real only after their explicit yes. Changes count from the next scheduled check.
 
 ## Inputs
@@ -23,4 +25,6 @@ The plan's persona limit holds. To swap personas on a full plan, archive and add
 | `add` | `object[]` | no | — |  |
 | `update` | `object[]` | no | — |  |
 | `archive` | `integer[]` | no | — | Persona ids to archive. |
+| `approve` | `integer[]` | no | — | Persona ids the person approves as their buyers (owner or admin only). |
+| `approveAll` | `boolean` | no | — | true = approve every active persona not yet approved (owner or admin only). |
 | `dryRun` | `boolean` | no | — | true = report what would change and write nothing. Always dry-run first. |
