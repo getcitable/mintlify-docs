@@ -1,0 +1,22 @@
+---
+title: "draft_placement"
+sidebarTitle: "draft_placement"
+description: "Prepares one paid placement order (free; nothing is bought): a sponsored post on a catalog site (site_id from find_placements) that mentions the brand and…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Prepares one paid placement order (free; nothing is bought): a sponsored post on a catalog site (site_id from find_placements) that mentions the brand and links to a page on the brand's own site (link_url; default its homepage), with optional link text and a short brief of what the post should say. Pass order_id instead to change an order not yet placed. Returns the order with its price in credits and the approval code for order_placement. Show the whole order to the person.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `site_id` | `integer` | no | — | The site, from find_placements. Needed for a new order. |
+| `order_id` | `any` | no | — | Change this order (only before it is placed). |
+| `link_url` | `string` | no | — | The page on the brand's own site the post links to. |
+| `anchor_text` | `string` | no | — | The link's text, if the person said. Empty lets the site choose. |
+| `brief` | `string` | no | — | What the post should say about the brand, from its approved facts. |
+| `question_ids` | `any[]` | no | — | The tracked questions this post is for; Citable measures it on them once it is live. |

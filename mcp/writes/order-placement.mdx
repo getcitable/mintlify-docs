@@ -1,0 +1,18 @@
+---
+title: "order_placement"
+sidebarTitle: "order_placement"
+description: "Places one prepared placement order (order_id)."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Places one prepared placement order (order_id). This SPENDS the brand's credits: the order's price is held now, charged once the post is live and Citable has checked it links to the brand's page, and given back in full if it never goes live. Pass the approval code shown with the order the person approved; if the site, price, link, link text or brief changed since, nothing is ordered. Refused when the brand's credits don't cover it in full. Only call it when the person, having seen the whole order and its price, said to order it.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `order_id` | `integer` | yes | — |  |
+| `approval_code` | `string` | yes | — | The approval code shown with the order the person approved. |

@@ -1,0 +1,19 @@
+---
+title: "send_pitch"
+sidebarTitle: "send_pitch"
+description: "Sends one message from the Gmail the person connected on the Press page, as them: the pitch (kind \"pitch\"), or its one follow-up once due (kind…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Sends one message from the Gmail the person connected on the Press page, as them: the pitch (kind "pitch"), or its one follow-up once due (kind "follow_up", in the same thread). Pass the approval code shown with the text the person approved; if the text or the address changed since, nothing is sent. Refused for an author who opted out, one another brand using Citable pitched this week, the mailbox's daily limit and the outlet's weekly limit. This CONTACTS SOMEONE: only call it when the person, having seen the whole message and the address, said to send it.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `pitch_id` | `integer` | yes | — |  |
+| `approval_code` | `string` | yes | — | The approval code shown with the message the person approved. |
+| `kind` | `'pitch' \| 'follow_up'` | no | — | Default "pitch". |

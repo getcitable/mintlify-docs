@@ -1,0 +1,18 @@
+---
+title: "find_placements"
+sidebarTitle: "find_placements"
+description: "Lists sites in Citable's paid placement catalog where the brand can buy a sponsored post, the ones AI answers already cite on the brand's tracked…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Lists sites in Citable's paid placement catalog where the brand can buy a sponsored post, the ones AI answers already cite on the brand's tracked questions first (how many answers, on which questions, last 30 days, counted from Citable's scans), then by domain rating. Each has its price in credits, whether writing is included, how the post and link are labelled, and a site_id for draft_placement. Never the brand's own site or a tracked competitor's. Give question_ids to narrow it to a plan's questions. It buys nothing.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `question_ids` | `integer[]` | no | — | Only these tracked questions (ids from next_actions, get_cell_answers or a plan). |
+| `limit` | `integer` | no | — | How many sites, 1 to 10. Default 5. |

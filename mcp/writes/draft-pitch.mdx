@@ -1,0 +1,21 @@
+---
+title: "draft_pitch"
+sidebarTitle: "draft_pitch"
+description: "Drafts a short email pitch to the author of one article from find_press_targets (by target_id), asking them to consider the brand when they next update it."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Drafts a short email pitch to the author of one article from find_press_targets (by target_id), asking them to consider the brand when they next update it. Every claim comes from the brand's approved facts, and the pitch says who is writing and for which brand. Costs 5 credits. A draft can be redrafted until it is sent; one article has one open pitch. Citable never sends it: show the draft to the person, who sends it from their own mailbox and then records it with update_pitch.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `target_id` | `integer` | yes | — | The article, from find_press_targets. |
+| `angle` | `string` | no | — | What the pitch should lead with, if the person said. |
+| `sender_name` | `string` | no | — | Who it goes out from, if not the person this connection acts for. |
+| `sender_role` | `string` | no | — | Their role, e.g. "Head of Marketing". |
+| `project_id` | `integer` | no | — | The project the pitch belongs to. |

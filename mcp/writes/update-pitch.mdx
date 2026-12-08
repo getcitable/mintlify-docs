@@ -1,0 +1,28 @@
+---
+title: "update_pitch"
+sidebarTitle: "update_pitch"
+description: "Changes one pitch by pitch_id: edit a draft's subject, body or the author's address (only before it is sent), the follow-up, the owner or due date, or…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Changes one pitch by pitch_id: edit a draft's subject, body or the author's address (only before it is sent), the follow-up, the owner or due date, or move its stage forward: "pitched" once the person sent it, "replied" with the author's answer as reply_note, "published" once the brand is in the article (published_url defaults to the article), or "declined". Stages only move forward. A published pitch is measured on the article's questions. This is a WRITE: only call it when the person said what happened.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `pitch_id` | `integer` | yes | — |  |
+| `stage` | `'to_pitch' \| 'pitched' \| 'replied' \| 'published' \| 'declined'` | no | — |  |
+| `subject` | `string` | no | — |  |
+| `body` | `string` | no | — |  |
+| `to_email` | `string` | no | — | The author's address, typed in or corrected. Only before the pitch is sent. |
+| `follow_up` | `string` | no | — |  |
+| `owner_user_id` | `any` | no | — | A team member's user id, or null to clear. |
+| `due_on` | `any` | no | — | YYYY-MM-DD, or null to clear. |
+| `reply_note` | `string` | no | — |  |
+| `published_url` | `string` | no | — |  |
+| `declined_reason` | `string` | no | — |  |
+| `project_id` | `any` | no | — |  |

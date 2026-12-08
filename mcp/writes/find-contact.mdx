@@ -1,0 +1,17 @@
+---
+title: "find_contact"
+sidebarTitle: "find_contact"
+description: "Finds the address to send one pitch to (pitch_id): first an address the article or its author page states on the outlet's own domain (free), then a lookup…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Finds the address to send one pitch to (pitch_id): first an address the article or its author page states on the outlet's own domain (free), then a lookup by the author's name at the outlet (10 credits, charged only when it finds a confident one). Generic inboxes are never used. Saves the address on the pitch and returns the pitch's approval code for send_pitch. It contacts no one.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `pitch_id` | `integer` | yes | — | The pitch, from list_pitches or draft_pitch. |

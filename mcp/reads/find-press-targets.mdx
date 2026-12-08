@@ -1,0 +1,18 @@
+---
+title: "find_press_targets"
+sidebarTitle: "find_press_targets"
+description: "Lists the articles AI answers cited on the brand's tracked questions in the last 30 days that name a tracked competitor and not the brand, most cited…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Lists the articles AI answers cited on the brand's tracked questions in the last 30 days that name a tracked competitor and not the brand, most cited first: outlet, author, date, which competitors it names, how many answers cited it, from which AI apps and on which questions. Counted from Citable's own scans, and each article is read once (again after two weeks) to see who it names. Leaves out the brand's own pages, competitors' own sites, forums, videos, marketplaces and homepages. Give question_ids to narrow it to a plan's questions. Returns a target_id for each, for draft_pitch. It contacts no one.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `question_ids` | `integer[]` | no | — | Only these tracked questions (ids from next_actions, get_cell_answers or a plan). |
+| `limit` | `integer` | no | — | How many targets to return, 1 to 12. Default 5. |
