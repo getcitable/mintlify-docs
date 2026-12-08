@@ -26,3 +26,5 @@ Requires write scope. Does NOT publish to Shopify — use publish_pdp_changes af
 | `proposal_id` | `integer` | yes | — | Proposal id from get_pdp_run. |
 | `decision` | `'approved' \| 'rejected' \| 'pending'` | yes | — | approved \| rejected \| pending (undo). |
 | `final_value` | `string` | no | — | Optional operator edit; only with decision=approved. |
+| `reason_code` | `'not_true' \| 'not_now' \| 'wrong_buyer' \| 'not_relevant' \| 'already_done' \| 'duplicate' \| 'other'` | no | — | Why it was rejected: not_true, not_now, wrong_buyer, not_relevant, already_done, duplicate or other. A rejection needs reason_code or reason. |
+| `reason` | `string` | no | — | Why, in a few words. Kept in the brand's decision record so the agent does not propose this change again. |
