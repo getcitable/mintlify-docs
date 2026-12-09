@@ -12,6 +12,7 @@ Adds and removes the brand's tracked competitors: the brands Citable compares it
 
 - add: competitors by the name AI answers use for them (short brand names, e.g. "Engo", not "Engo Eyewear smart glasses"), with their website when you know it. One already in the list but untracked is tracked again.
 - remove: names to drop.
+- notSellers: \{ add, remove \}: names the answers mention that don't sell what the brand sells, such as design software, colour standards, recycling labels or certifications (e.g. "Illustrator", "Pantone", "How2Recycle" for a packaging printer). The Opportunity map's gap and its leader leave them out, so a cell's gap is measured against a real seller; "named most" still shows them. Use the exact name the map shows; add each spelling the answers use ("Illustrator" and "Adobe Illustrator"). A tracked competitor always counts and is never marked. get_brand_context lists the current ones. Doesn't count against the competitor limit.
 
 The plan's competitor limit holds; an over-limit change is refused and nothing is changed. ALWAYS call it with \{ dryRun: true \} first, show the person what would change, and run it for real only after their explicit yes. Changes count from the next scheduled check.
 
@@ -21,4 +22,5 @@ The plan's competitor limit holds; an over-limit change is refused and nothing i
 |---|---|---|---|---|
 | `add` | `object[]` | no | — |  |
 | `remove` | `string[]` | no | — | Competitor names to drop. |
+| `notSellers` | `object` | no | — | Names that don't sell what the brand sells (software, standards, labels): kept out of the Opportunity map's gap. |
 | `dryRun` | `boolean` | no | — | true = report what would change and write nothing. Always dry-run first. |
