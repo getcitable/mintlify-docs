@@ -16,6 +16,8 @@ view "queries" (default) returns one row per Google search query with Google's o
 
 view "pages" returns one row per page with its Google totals (Performance → Pages). A page row sums its URL variants (trailing slash, tracking parameters) and lists them in urls, so it can read above any single row in Search Console.
 
+googleAi: clicks and impressions in Google's AI features (AI Overviews and AI Mode, counted together; Search Console does not split them), from Search Console's generative AI data over the newest 90 days, with the top pages by AI clicks. Search Console gives no queries for AI clicks, only pages. These clicks are also inside the googleClicks totals above. null = none stored; googleAiStatus "unavailable" = could not be read, never zero.
+
 If the brand has no Search Console connection, status is "not_connected" (say Search Console is not connected; point to /connectors). "no_data_yet" means connected but the first import has not run. "unavailable" means the stored data could not be read right now; never report that as zero. "ok" with no rows means the import ran and nothing matched.
 
 Use this when the user asks:

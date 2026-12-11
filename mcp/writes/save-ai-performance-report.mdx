@@ -8,13 +8,13 @@ description: "Lists and adds the brand's AI performance files: the reports ChatG
     Do not edit by hand — edit the tool's description in the platform repo
     and re-run `npm run docs:mcp`. */}
 
-Lists and adds the brand's AI performance files: the reports ChatGPT, Bing and Google publish about how often their AI answers showed the brand's site. None has an API, so the person downloads each from the provider and it is added here. They feed the AI growth funnel and get_copilot_citations.
+Lists and adds the brand's AI performance files: the reports ChatGPT, Bing and Google publish about how often their AI answers showed the brand's site. ChatGPT's and Bing's have no API, so the person downloads them from the provider and they are added here. Google's comes from the Search Console API: a brand with Search Console connected gets it every day and adds no file; the upload below is only for a brand that has not connected Search Console. They feed the AI growth funnel and get_copilot_citations.
 
 - No arguments: lists the four reports, each missing, out of date (newest data over 35 days old) or current, with where to get it and what to pass. Anyone on the brand can read it.
 - Add one report per call:
   - chatgpt: \{ dataThrough (YYYY-MM-DD), windowDays: 7 or 28, mentions, clicks \}: the numbers on ChatGPT Business Hub's Brand insights page. Read them off the page or the person's screenshot and confirm them with the person.
   - dailyReport: \{ source: "bing_ai_performance", csv \}: Bing Webmaster Tools AI Performance chart download (the OverviewStats .csv), as text.
-  - dailyReport: \{ source: "gsc_generative_ai", csv, pagesCsv \}: Search Console's Generative AI export is a zip; csv is Chart.csv's text and pagesCsv is Pages.csv's text from it.
+  - dailyReport: \{ source: "gsc_generative_ai", csv, pagesCsv \}: only when Search Console is not connected (connecting it is better: it stays current by itself). Search Console's Generative AI export is a zip; csv is Chart.csv's text and pagesCsv is Pages.csv's text from it.
   - copilotQueries: \{ csv, periodStart, periodEnd \}: a Bing AI Performance query export (AISearchQueriesReport or AITopicsTopOpportunityQueries) as text, with the date range Bing showed, since the file has none. Matching the queries to tracked questions runs after it is saved.
   A day or window already added is replaced by the newer file.
 
