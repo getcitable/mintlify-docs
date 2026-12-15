@@ -1,0 +1,28 @@
+---
+title: "revise_campaign_brief"
+sidebarTitle: "revise_campaign_brief"
+description: "Change a campaign brief: its wording, questions, facts to confirm or tactics."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Change a campaign brief: its wording, questions, facts to confirm or tactics. Send only what changes. Once the campaign has started only wording and facts change. Wording a person wrote on the page stays as they wrote it. Read the cell's answers first (get_cell_answers), and write only what those answers support. Short: every line is one plain sentence within its word limit, or the draft is refused. One change, of one type, on one named page or place. If you see two, pick the one the answers point to most and leave the other for a later campaign. Why only us: a fact only this brand has, from its confirmed facts (give its id). If none fits, ask the team for it instead (why_us_ask). Never restate the gap. Facts to ask: at most 4, only what the team alone knows (a price, a minimum, a turnaround). Never guess one, and never ask which page to use: the platform has their pages. Tactics: at most 3, all serving the one change, at most one per page, chosen only from the sources the platform returns. A tactic on their own site gives the real page URL. Call with preview: true to see the sources, their pages and the confirmed facts first. Sellers: only those that sell what the brand sells, at most 5 plus the brand. Leave out tools, software and materials the answers name. Never put finished content in the brief: no drafted copy, posts or pitches. The pieces are made when the team starts the campaign. Plain words, no em dashes. Costs are credits. Name the campaign by its project_id (from draft_campaign_brief or get_ae_projects).
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `project_id` | `integer` | yes | — | The campaign's project id. |
+| `name` | `string` | no | — |  |
+| `deciding` | `string` | no | — |  |
+| `left_out` | `string` | no | — |  |
+| `change` | `object` | no | — |  |
+| `sellers` | `object[]` | no | — |  |
+| `add_facts` | `string[]` | no | — | New questions for the team. |
+| `remove_fact_ids` | `string[]` | no | — | Fact ids (f1, f2…) to drop; a confirmed fact stays. |
+| `add_tactics` | `object[]` | no | — |  |
+| `remove_tactic_ids` | `string[]` | no | — | Tactic ids, e.g. "blog-1". |
+| `tactic_lines` | `object[]` | no | — | New wording for a tactic's line. |
+| `remove_question_ids` | `integer[]` | no | — |  |
