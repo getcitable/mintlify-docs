@@ -133,7 +133,6 @@
             "group": "Write tools",
             "pages": [
               "mcp/writes/start-weekly-loop",
-              "mcp/writes/plan-campaign",
               "mcp/writes/revise-campaign-plan",
               "mcp/writes/draft-campaign-brief",
               "mcp/writes/revise-campaign-brief",
