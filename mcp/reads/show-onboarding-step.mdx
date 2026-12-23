@@ -8,9 +8,9 @@ description: "Shows one of the brand's onboarding steps as a card in the convers
     Do not edit by hand — edit the tool's description in the platform repo
     and re-run `npm run docs:mcp`. */}
 
-Shows one of the brand's onboarding steps as a card in the conversation, the way Citable shows it: its name and status, the same label and value rows, what it asks with its action button, and Open in Citable, which opens that step's own page.
+Shows one of the brand's onboarding steps as a card in the conversation, the way Citable shows it: its name and status, the same label and value rows, what it asks with its action button, and Open in Citable, which opens that step's own page. Citable no longer starts onboarding for a brand: with none open, this says so and points to the growth goal, so for what to do next call get_brand_context first.
 
-Use this when:
+Use this when the brand has an open onboarding and:
 - The person asks where they are in onboarding or what to do next (step: "next").
 - A step was just done and the person should see the one after it (step: "next").
 - The person asks about one step (step: its id — "goal", "buyers", "stand", "bank", "site", "data", "target", "launch").

@@ -1,0 +1,19 @@
+---
+title: "choose_goal"
+sidebarTitle: "choose_goal"
+description: "Sets one of the brand's two goals, \"growth\" or \"readiness\", as the goal Citable works on."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Sets one of the brand's two goals, "growth" or "readiness", as the goal Citable works on. It is what the "Set this goal" button on the show_goals card does. Free, and it starts no paid work: the campaign under it waits for the person to start it (show_campaign).
+
+Only after the person picks. Never pick for them. Only an owner or admin can set it. On the Free plan one goal runs at a time, and it can be switched while no campaign is running; a paid plan runs both already.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `goal` | `'growth' \| 'readiness'` | yes | — | The goal the person picked. |

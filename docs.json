@@ -94,6 +94,8 @@
               "mcp/reads/search-prompt-intelligence",
               "mcp/reads/get-opportunity-map",
               "mcp/reads/get-brand-context",
+              "mcp/reads/show-goals",
+              "mcp/reads/show-campaign",
               "mcp/reads/show-onboarding-step",
               "mcp/reads/list-brands",
               "mcp/reads/list-replies",
@@ -132,6 +134,9 @@
           {
             "group": "Write tools",
             "pages": [
+              "mcp/writes/choose-goal",
+              "mcp/writes/change-campaign",
+              "mcp/writes/start-campaign",
               "mcp/writes/start-weekly-loop",
               "mcp/writes/revise-campaign-plan",
               "mcp/writes/draft-campaign-brief",

@@ -1,0 +1,20 @@
+---
+title: "start_campaign"
+sidebarTitle: "start_campaign"
+description: "Starts the campaign shown by show_campaign."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Starts the campaign shown by show_campaign. It SPENDS the credits shown on the card, once, for the whole campaign: every piece, redoing a piece, and checking the result. It is what the card's "Start campaign" button does.
+
+Only after the person has seen the campaign and its price in this conversation and says to start it. Never start it on a maybe, and never on your own. Nothing is published: each piece waits for the person. Pass campaign_id and credits exactly as show_campaign returned them; if either changed, nothing is spent.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `campaign_id` | `integer` | yes | — | campaign_id from show_campaign. |
+| `credits` | `integer` | yes | — | The price the person saw, from show_campaign. |

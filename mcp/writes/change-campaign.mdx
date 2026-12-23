@@ -1,0 +1,18 @@
+---
+title: "change_campaign"
+sidebarTitle: "change_campaign"
+description: "Tells Citable what to change in the campaign shown by show_campaign, or answers the one question it waits on."
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Tells Citable what to change in the campaign shown by show_campaign, or answers the one question it waits on. Pass the person's own words, never reworded or added to. Citable writes the campaign again, which is free and takes a few minutes: say that, then show_campaign again. Never say it is changed before it is.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `campaign_id` | `integer` | yes | — | campaign_id from show_campaign. |
+| `words` | `string` | yes | — | What the person said, word for word: the change they want, or their answer to question_for_team. |

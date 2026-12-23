@@ -1,0 +1,21 @@
+---
+title: "show_campaign"
+sidebarTitle: "show_campaign"
+description: "Shows the campaign Citable wrote for the brand's growth goal as a card: the buyer question AI answers with someone else, what changes, the pieces Citable…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Shows the campaign Citable wrote for the brand's growth goal as a card: the buyer question AI answers with someone else, what changes, the pieces Citable makes, how it is checked, and a "Start campaign" button with its price in credits. Reading it is free.
+
+Use this right after the growth goal is set, and when the person asks what to do next, or about their campaign. If it says one answer is needed, ask the person that question and pass their words to change_campaign. If it is still being written, say so and show it again in a few minutes.
+
+The card already shows every line, so don't repeat it: say in a sentence why this question matters, and ask whether to start it or change something. The button starts it. The finished pieces are written after it starts: never draft them yourself.
+
+Response (structuredContent): \{ state: "writing" | "ready" | "needs_fact" | "none" | "approving" | "started", campaign_id, name, credits, can_start, question_for_team, project_id \}. Once started, get_ae_project with project_id lists its pieces, and get_content_body shows one.
+
+## Inputs
+
+_No inputs — call with an empty argument object._

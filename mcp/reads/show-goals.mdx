@@ -1,0 +1,21 @@
+---
+title: "show_goals"
+sidebarTitle: "show_goals"
+description: "Shows the brand's goals as cards, the way Citable's Brand Studio shows them: what we found, when the goal is done, what happens first, and a \"Set this…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Shows the brand's goals as cards, the way Citable's Brand Studio shows them: what we found, when the goal is done, what happens first, and a "Set this goal" button. There are two: more business from AI ("growth") and a site AI can read ("readiness"). Both are written from the brand's own report.
+
+Use this when the person asks what to work on, what their goal is or should be, or wants to set or switch a goal, and when the brand has no goal yet. Setting a goal is free. A paid plan runs both; the Free plan runs one at a time.
+
+The card already shows every line, so don't repeat it: say which one you'd start with and why (`recommended`, `reason`), and ask which they want. The button sets the goal. If they say it in words instead, call choose_goal. To change the growth goal's target or date, use set_growth_goal, then show this again.
+
+Response (structuredContent): \{ active: ("growth" | "readiness")[], canSwitch, canChoose, recommended, reason, rule, goals: [\{ goal, title, question, found, done, first, running, url \}], pending \}. `pending` true means the site is still being checked or the first campaign written: show it again in a minute.
+
+## Inputs
+
+_No inputs — call with an empty argument object._
