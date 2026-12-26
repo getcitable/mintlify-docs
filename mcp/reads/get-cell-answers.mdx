@@ -8,9 +8,9 @@ description: "Read what a campaign is written from: recent AI answers to the que
     Do not edit by hand — edit the tool's description in the platform repo
     and re-run `npm run docs:mcp`. */}
 
-Read what a campaign is written from: recent AI answers to the questions (with their ids), the sites AI cites in them, the brand's knowledge base (Who We Are, What We Offer, Where We Are), its team and the accounts it owns, and, for a plan you are changing, how to plan each channel. Call it before draft_campaign_brief, and before revise_campaign_plan adds or redrafts a lane.
+Read what a campaign is written from: recent AI answers to the questions (with their ids), the sites AI cites in them, the brand's knowledge base (Who We Are, What We Offer, Where We Are), its team and the accounts it owns, and, for a plan you are changing, how to plan each channel. Answers are shortened there. With question_id it returns that one question's latest answer from every assistant, in full: read it for each question a campaign piece answers, since the piece must quote it. Call it before draft_campaign_brief, before revise_campaign_brief adds a piece, and before revise_campaign_plan adds or redrafts a lane.
 
-Name the Opportunity map cell as get_opportunity_map returns it: rows and cols are the lens's dimensions, row and col the cell's keys. Or give project_id instead, to read a project plan's own questions before you change it.
+Name the Opportunity map cell as get_opportunity_map returns it: rows and cols are the lens's dimensions, row and col the cell's keys. Or give project_id instead, to read a project plan's own questions before you change it. Or question_id alone, for that question's answers in full.
 
 ## Inputs
 
@@ -21,3 +21,4 @@ Name the Opportunity map cell as get_opportunity_map returns it: rows and cols a
 | `cols` | `string` | no | — | The lens's column dimension (lens.cols), different from rows. |
 | `col` | `string` | no | — | The cell's column key (cells[].col), e.g. "purchase_intent". |
 | `project_id` | `integer` | no | — | A project plan's id, instead of a cell. |
+| `question_id` | `integer` | no | — | One tracked question's id: returns its latest answer from every assistant in full, and nothing else. No cell or project is needed with it. |
