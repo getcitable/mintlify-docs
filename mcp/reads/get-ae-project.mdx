@@ -10,7 +10,7 @@ description: "Returns ONE campaign (a project on the Goals page): its goal, veri
 
 Returns ONE campaign (a project on the Goals page): its goal, verifiable metrics, evidence, and — when the project is live — its ticket list.
 
-Call this FIRST whenever the user references a project by number ("project #12", "what's in the Q3 campaign"). Never answer about a specific project from the get_ae_projects summary alone; the goal, metrics, planned work, and ticket ids are only here.
+Call this FIRST whenever the user references a specific campaign, by name, link or number ("what's in the Q3 campaign"). Never answer about a specific project from the get_ae_projects summary alone; the goal, metrics, planned work, and ticket ids are only here.
 
 THE VISIBILITY RULE: ticket rows come back only when project status is one of launched, measuring, done. On a proposed or approved project the response carries ticketsVisible: false and an EMPTY tickets array — this is the product working as designed, not missing data, and not a permission error. Say so plainly, name the status, and point at evidence.planned_work, which holds the human-readable draft plan for exactly this case.
 
@@ -26,7 +26,7 @@ Ticket ids from this call are what complete_ae_project_ticket takes.
 
 Skip when: the user wants the whole portfolio (get_ae_projects), or a legacy standalone ticket (get_geo_priorities).
 
-IN THE APP: a project is a campaign on the Goals page (Goals in the sidebar), and its tickets are tasks; use those words with the person. "Initiative" (Foundation, Growth, Integrity) is an internal grouping the person never sees. Every project carries "url", its page in the app: when the person needs to see or change a project, give them that link. Never describe a menu path to it. To change a campaign's goal or plan, call revise_campaign_plan with its id when the person asks; if it refuses, give them the url.
+IN THE APP: a project is a campaign on the Goals page (Goals in the sidebar), and its tickets are tasks; use those words with the person. "Initiative" (Foundation, Growth, Integrity) is an internal grouping the person never sees. Every project carries "url", its page in the app: when the person needs to see or change a project, give them that link. Never describe a menu path to it. To change a campaign's goal or plan, call revise_campaign_plan with its id when the person asks; if it refuses, give them the url. A project id is only for tool calls: say the campaign's name and link its url, never its number.
 
 ## Inputs
 
