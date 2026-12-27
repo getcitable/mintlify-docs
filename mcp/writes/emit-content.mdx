@@ -29,7 +29,7 @@ Inputs:
 - voice_persona_id (optional): the voice persona the content speaks as (founder, insider, community). Omit for brand voice, which is right for blog posts.
 - intent (required): 'engagement' (build relationships) or 'commercial' (drive a buy decision).
 - platform (required): linkedin / twitter / reddit / blog / instagram / youtube.
-- body (required, 1-8000 chars): the draft. Long-form for blogs; short-form for socials.
+- body (required, 1-8000 chars; up to 40,000 for a task that changes a page, where it is the whole page as it should read, never only the new parts): the draft. Long-form for blogs; short-form for socials.
 - title (optional): caps 200 chars. Defaults to body[:80].
 - source_task_id OR card_id OR from_conversation_id OR origin='editorial' (required: one of): what the content answers — an action ticket (such as a campaign ticket from next_actions), a gap from next_actions (pass the gap's card id as card_id, never as source_task_id), a conversation stored with ingest_conversation, or, for a news-led post that answers none of these, origin='editorial'. Use a conversation only if it actually took place; never create one just to pass this check. Without an anchor, the draft is refused with ANCHOR_MISSING.
 - A draft for a campaign's task: pass that task's ticket id (from get_ae_project) as source_task_id, and the task reads "Drafted, waiting for your review". A draft that names no task is matched to the live campaign task it answers when exactly one fits; the reply says where it went, so tell the user.
@@ -56,7 +56,7 @@ Response: the draft in full (title, then body), its citability and any warnings,
 | `voice_persona_id` | `integer` | no | — | Voice persona the content speaks as. Omit for brand voice (right for blog posts). |
 | `intent` | `'engagement' \| 'commercial'` | yes | — | 'engagement' = relationship-building; 'commercial' = drive a buy decision. |
 | `platform` | `'linkedin' \| 'twitter' \| 'reddit' \| 'blog' \| 'instagram' \| 'youtube'` | yes | — | Target platform for the content. |
-| `body` | `string` | yes | — | The draft body (1-8000 chars). Long-form for blog; short-form for socials. |
+| `body` | `string` | yes | — | The draft body (1-8000 chars; up to 40,000 for a task that changes a page, sent whole). Long-form for blog; short-form for socials. |
 | `title` | `string` | no | — | Optional title (max 200 chars). Defaults to the first 80 chars of the body. |
 | `source_task_id` | `integer` | no | — | Anchor: action ticket this responds to. Exactly one of this, card_id, from_conversation_id or origin='editorial' is required. |
 | `card_id` | `integer` | no | — | Anchor: the card id of the gap from next_actions this answers (not an action ticket, so never pass it as source_task_id). Exactly one of this, source_task_id, from_conversation_id or origin='editorial' is required. |
