@@ -26,11 +26,11 @@ Ticket ids from this call are what complete_ae_project_ticket takes.
 
 Skip when: the user wants the whole portfolio (get_ae_projects), or a legacy standalone ticket (get_geo_priorities).
 
-IN THE APP: a project is a campaign on the Goals page (Goals in the sidebar), and its tickets are tasks; use those words with the person. "Initiative" (Foundation, Growth, Integrity) is an internal grouping the person never sees. Every project carries "url", its page in the app: when the person needs to see or change a project, give them that link. Never describe a menu path to it. To change a campaign's goal or plan, call revise_campaign_plan with its id when the person asks; if it refuses, give them the url. A project id is only for tool calls: say the campaign's name and link its url, never its number.
+IN THE APP: a project is a campaign on the Goals page (Goals in the sidebar), and its tickets are tasks; use those words with the person. "Initiative" (Foundation, Growth, Integrity) is an internal grouping the person never sees. Every project carries "url", its page in the app: when the person needs to see or change a project, give them that link. Never describe a menu path to it. To change a campaign's goal or plan, call revise_campaign_plan with its id when the person asks; if it refuses, give them the url. A project id is only for tool calls: say the campaign's name and link its url, never its number. IDS: a tag in braces, like \{content_id: 12\}, is only for tool calls. With the person, use the title and link, never the number.
 
 ## Inputs
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `projectId` | `integer` | yes | — | Project id, as returned by get_ae_projects (the "#N" in the UI). |
+| `projectId` | `integer` | yes | — | Project id, as returned by get_ae_projects. |
 | `readings` | `integer` | no | — | How many weekly readings to return, newest first. Default 8. |
