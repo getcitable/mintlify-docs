@@ -18,6 +18,8 @@ Who it's for and what it should win (both required): the buyer persona the post 
 
 New version of an earlier draft: pass the earlier draft's id as supersedes_id, and it is set to cancelled when this one is saved. Any draft in this brand that is still a draft, hasn't been posted and hasn't been approved by a person can be replaced, including one Citable wrote; otherwise nothing is saved. Scheduled drafts can't be replaced here. The old draft is cancelled, not deleted.
 
+Its day: a draft for a campaign's task goes on the calendar on the campaign's next open weekday, or on the day of the draft it replaces; pass planned_for to choose another. The reply names the day: tell the user. It is a plan, not an approval: the draft still waits for review.
+
 Quality signal (returned in structuredContent): geoScore (0-100: how likely AI answers are to cite it), artifactsFlagged: string[]. For the explainable breakdown (baseline gates + per-dimension why/fix + prompt-fit), call score_content.
 - If geoScore \< 60 OR artifactsFlagged is non-empty, REVISE the body and re-call. The flags name the AI-slop pattern detected (e.g., "hollow heading opener", "fictional persona intro"). Aim for clean drafts — the queued state is for review, not damage control.
 
@@ -48,3 +50,4 @@ Response: the draft in full (title, then body), its citability and any warnings,
 | `body` | `string` | yes | — | Draft body (1–8000 chars). Plain text or markdown depending on platform. |
 | `title` | `string` | no | — | Optional title (capped 200 chars). Defaults to the first 80 chars of body. |
 | `supersedes_id` | `integer` | no | — | Optional: the id of an earlier draft this one replaces. That draft is set to cancelled. |
+| `planned_for` | `string` | no | — | Optional: the calendar day it is planned for, YYYY-MM-DD, today or later. Leave it out for a campaign's task: the draft takes the campaign's next open weekday. |
