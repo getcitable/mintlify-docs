@@ -16,6 +16,8 @@ Adds, edits and archives the brand's personas: the buyer types its tracked quest
 
 - approve: persona ids the person approves as their buyers, or approveAll: true for every active persona not yet approved. This is Onboarding's "Know your buyers" step: it reads Done once every buyer is approved, and the person's team sees "Approved" in Citable. Only an owner or admin of the brand can approve; anyone else is refused. Show the person the buyers (get_brand_context lists each with approved or not) and approve only what they said yes to, never on your own judgment. Approving changes no question.
 
+- propose: true puts add, update and archive in the Brand context sheet as proposals instead of changing anything. An owner or admin accepts, rewords or declines each, and nothing is used or tracked until they accept. Use it when the team should decide, and when you found the buyer yourself. From anyone who is not an owner or admin it always works this way. Every proposal needs evidence (what shows this buyer is real: orders, usage, sales calls) or missingEvidence (what nobody has shown yet); the client saying so is not evidence. A proposed buyer can carry questions, the ones it would ask, and the owner picks which to track with it. Don't propose a buyer who differs from an existing one only in wording: one buyer is one person in one country, and the list stays short.
+
 The plan's persona limit holds. To swap personas on a full plan, archive and add in the same call. ALWAYS call it with \{ dryRun: true \} first, show the person what would change, and run it for real only after their explicit yes. Changes count from the next scheduled check.
 
 ## Inputs
@@ -27,4 +29,8 @@ The plan's persona limit holds. To swap personas on a full plan, archive and add
 | `archive` | `integer[]` | no | — | Persona ids to archive. |
 | `approve` | `integer[]` | no | — | Persona ids the person approves as their buyers (owner or admin only). |
 | `approveAll` | `boolean` | no | — | true = approve every active persona not yet approved (owner or admin only). |
+| `propose` | `boolean` | no | — | true = change nothing: put add, update and archive in the Brand context sheet for an owner or admin to accept. |
+| `reason` | `string` | no | — | Why you propose it, in a sentence. |
+| `evidence` | `string` | no | — | What shows it: orders, usage or sales-call data, with the numbers. |
+| `missingEvidence` | `string` | no | — | What nobody has shown yet and would settle it. |
 | `dryRun` | `boolean` | no | — | true = report what would change and write nothing. Always dry-run first. |
