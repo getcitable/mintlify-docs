@@ -32,7 +32,7 @@ Skip when:
 - The user is just brainstorming — wait for an explicit "draft this" instruction.
 - The user wants to publish — Citable does not call platform APIs; we record posted_url AFTER the user posts manually (see mark_content_posted).
 
-A task that changes one of the brand's own pages: read the live page first, then send the WHOLE page as it should read after the change, in Markdown, from its title to its last line. Keep every part that stays word for word and put the new words where they belong. Never send only the new parts, or notes such as "Replace the opening" or "Add this section". Citable works out what changed and shows it to the person. It is refused, with the reason, when it repeats the page, leaves out what the task promises, or tells the buyer nothing new. If the page turns on a fact you don't have, ask the person; never write around it.
+A task that changes one of the brand's own pages: read the live page first, then send the WHOLE page as it should read after the change, in Markdown, from its title to its last line. Keep every part that stays word for word and put the new words where they belong. When no task asks for the change, pass the page's address as updates_url. Never send only the new parts, or notes such as "Replace the opening" or "Add this section". Citable works out what changed and shows it to the person. It is refused, with the reason, when it repeats the page, leaves out what the task promises, or tells the buyer nothing new. If the page turns on a fact you don't have, ask the person; never write around it.
 
 Body limits: 1–8000 chars, or 40,000 for a whole page. For long-form (blog) posts, write the full body here. To change it, call again with supersedes_id; the person can also edit it in Citable.
 
@@ -49,7 +49,8 @@ Response: the draft in full (title, then body), its citability and any warnings,
 | `persona` | `string` | no | — | The buyer persona this post is for, by its name exactly as get_brand_context lists it. Provide this OR persona_id. |
 | `target_prompt_ids` | `integer[]` | no | — | Required (at least one): tracked-question ids from plan_question_bank (not search_prompt_intelligence row ids) this post should win. |
 | `platform` | `'linkedin' \| 'twitter' \| 'reddit' \| 'blog' \| 'instagram' \| 'youtube'` | yes | — | Target platform for the draft. |
-| `body` | `string` | yes | — | Draft body: at most 8000 chars, or 40,000 for a task that changes a page, where it is the whole page as it should read. Plain text or markdown depending on platform. |
+| `body` | `string` | yes | — | Draft body: at most 8000 chars, or 40,000 for a change to a live page, where it is the whole page as it should read. Plain text or markdown depending on platform. |
 | `title` | `string` | no | — | Optional title (capped 200 chars). Defaults to the first 80 chars of body. |
 | `supersedes_id` | `integer` | no | — | Optional: the id of an earlier draft this one replaces. That draft is set to cancelled. |
+| `updates_url` | `string` | no | — | Optional: the address of the brand's own live page this draft is the new version of. Send the whole page as the body. Leave it out when source_task_id is a task that changes a page: the task already names it. |
 | `planned_for` | `string` | no | — | Optional: the calendar day it is planned for, YYYY-MM-DD, today or later. Leave it out for a campaign's task: the draft takes the campaign's next open weekday. |
