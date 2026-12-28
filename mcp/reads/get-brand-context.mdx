@@ -22,7 +22,9 @@ Use this when the user asks:
 
 Skip when the user wants metrics (use get_brand_visibility) or a to-do list (use get_geo_priorities).
 
-Response shape: \{ brand: \{ id, name, slug, planTier, planName, websiteUrl, description, industry, differentiators[] \}, personas[], accounts[], recentKnowledge[], memories[], activeCompetitors[], team[], brandTruth, performanceFiles[] \}.
+Response shape: \{ brand: \{ id, name, slug, planTier, planName, websiteUrl, description, industry, differentiators[] \}, personas[], accounts[], recentKnowledge[], memories[], activeCompetitors[], team[], brandCard, brandTruth, performanceFiles[] \}.
+
+`brandCard` is what every Citable agent is given about the brand: the key facts the team approved (`facts`), what never to state (`notToState`), the buyers and how the brand writes. Read it before drafting. Its facts are true now and win over an older note; a price, time, policy or claim that is not in it is not confirmed. A part that is null could not be read just now: it does not mean the brand has none.
 
 `team` lists the members a card can go to (userId, name, role); pass a userId as owner_user_id to assign_card or an emit_* tool.
 
