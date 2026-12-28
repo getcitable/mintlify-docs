@@ -10,6 +10,8 @@ description: "Returns the brand's top-priority AI visibility tasks in Citable (c
 
 Returns the brand's top-priority AI visibility tasks in Citable (call them tasks when you talk to the person), ordered by time_group (today → this-week → next-week → backlog). Each ticket includes a deep link back to Citable web where the user can approve, edit, or dismiss the action.
 
+If this_week is set, do it first: it is the brand's one to-do for this week, the same one its weekly email asks for, so doing it here also completes it there. Follow its "how". If it is done, say so and carry on with the tasks. The tasks come after it.
+
 Use this when the user asks:
 - "What should I work on first this week?"
 - "What's the top priority for my brand?"
@@ -17,7 +19,7 @@ Use this when the user asks:
 
 Skip when the user wants visibility metrics (use get_brand_visibility) or posted-content performance (use get_content_performance).
 
-Response shape: \{ tickets: [...], totalRemaining, completed, effortRemainingMinutes, lastGeneratedAt \}. Each ticket has id, title, description[], status, priority, effortMinutes, templateKey, deepLinkUrl, taskCategory, taskType.
+Response shape: \{ this_week, tickets: [...], totalRemaining, completed, effortRemainingMinutes, lastGeneratedAt \}. Each ticket has id, title, description[], status, priority, effortMinutes, templateKey, deepLinkUrl, taskCategory, taskType.
 
 Category taxonomy (use these to group / filter): technical, content_creation, media_placement, content_optimization, opportunity, report, operational, generic.
 
