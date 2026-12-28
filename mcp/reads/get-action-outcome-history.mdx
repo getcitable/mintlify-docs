@@ -25,6 +25,8 @@ Inputs:
 
 Response: \{ rows: [...], totalReturned, status, meta \}. Each row has id, actionType, actionSubtype, emittedAt, executedAt, postedUrl, outcomeStatus, outcomeReason (for not_sent / not_posted), parentActionId and fanOutRole (hub / spoke), deltaMetrics (when measured), and verdict: the fix's latest verdict, or null before one is computed. verdict = \{ label: 'ahead' | 'not ahead' | 'too early', reason (the counts behind it), tooltip (what it was compared with), method ('question' | 'page'), ruleVersion, computedAt \}. A launched action with neither a posted page nor target questions has verdict \{ label: 'not measurable', reason, tooltip: null, method: null, ruleVersion: null, computedAt: null \}. Quote label, reason and tooltip word for word.
 
+google (on the newest fixes that went live on the brand's own site, when Search Console is connected): how that page did in Google in the same number of days before and after it went live, beside the brand's pages nobody changed in that time. It is \{ days, page: \{ before, after \}, untouched: \{ pages, before, after \}, reason \}, or \{ tooEarly \}, or null when there is nothing to compare. Read it with the verdict: a brand that tracks few questions has too few AI answers to judge one page, and Google counts every day. Say what the counts are; don't say the fix caused a change, and call a difference of a few clicks too small to tell.
+
 ## Inputs
 
 | Field | Type | Required | Default | Description |
