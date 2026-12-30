@@ -12,7 +12,7 @@ Starts this week's Citable loop on Citable's side and returns at once with a run
 
 Call it when the user asks to start, run or kick off the weekly loop and doesn't want to wait in this chat. Then call get_weekly_loop_run with the run_id about every 20 seconds until status is completed or failed, and tell the user what was drafted and the approve link. If a run is already going, you get that run's id instead of a new one.
 
-To run the loop inside this chat instead, use the "Run my weekly Citable loop" prompt.
+To run the loop inside this chat instead, ask "What should I do next in Citable?".
 
 Response shape: \{ run_id, status: "working" | "completed" | "failed", started_at, poll_after_seconds, already_running \}.
 

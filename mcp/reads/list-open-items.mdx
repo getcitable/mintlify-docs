@@ -14,7 +14,7 @@ Use this when:
 - You deliver nudges for the team (one message or one calendar block listing everything overdue, never one per item).
 - The user asks "what's waiting on me?" or "what's overdue?".
 
-Computed from the source records on every call, so a post marked posted or a ticket closed disappears at once. Dismissed items are left out unless include_dismissed is true. Each owner is named, and the reply lists the team (user id, name, role) so assign_card can move an item to someone else.
+Computed from the source records on every call, so a post marked posted or a ticket closed disappears at once. Oldest due first, 25 at a time unless you pass limit; total and overdue count all of them. Dismissed items are left out unless include_dismissed is true. Each owner is named, and the reply lists the team (user id, name, role) so assign_card can move an item to someone else.
 
 IDS: a tag in braces, like \{content_id: 12\}, is only for tool calls. With the person, use the title and link, never the number.
 
@@ -24,4 +24,5 @@ IDS: a tag in braces, like \{content_id: 12\}, is only for tool calls. With the 
 |---|---|---|---|---|
 | `overdue_only` | `boolean` | no | — | Only items past their due date. |
 | `owner_user_id` | `integer` | no | — | Only items waiting on this user. |
+| `limit` | `integer` | no | — | Most items to return, oldest due first. Default 25. |
 | `include_dismissed` | `boolean` | no | — | Include items someone dismissed. Default false. |
