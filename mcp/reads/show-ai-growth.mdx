@@ -1,0 +1,21 @@
+---
+title: "show_ai_growth"
+sidebarTitle: "show_ai_growth"
+description: "Shows the person \"what is AI bringing me?\" as a card in the conversation: the first finding, the AI growth funnel and one next step, from the brand's own…"
+---
+
+{/* AUTO-GENERATED from the Citable MCP tool registry (mcp-docs-gen-v1).
+    Do not edit by hand — edit the tool's description in the platform repo
+    and re-run `npm run docs:mcp`. */}
+
+Shows the person "what is AI bringing me?" as a card in the conversation: the first finding, the AI growth funnel and one next step, from the brand's own connected data. The answer is the same as get_ai_growth's, which has no card. Call this when the person asks what AI is bringing them or to see their AI growth, instead of get_ai_growth, not both. Call it once per conversation, for one brand: never once per brand, never in parallel, and never for a request that isn't about this brand's AI growth. If it was shown in the last 30 minutes, the card stays empty and the answer says so.
+
+Rules for your reply: the card already shows the numbers, so lead with its first finding in one or two lines and pass on its next step as written. Say "counts, not causes", and never claim a fix or a page caused an order.
+
+Response shape: the same structuredContent as get_ai_growth.
+
+## Inputs
+
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `days` | `integer` | no | — | How many days back to measure. Defaults to 28. |

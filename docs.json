@@ -87,6 +87,7 @@
               "mcp/reads/get-brand-visibility",
               "mcp/reads/get-content-performance",
               "mcp/reads/get-ai-growth",
+              "mcp/reads/show-ai-growth",
               "mcp/reads/get-weekly-loop-run",
               "mcp/reads/get-ai-signups",
               "mcp/reads/get-search-console",
